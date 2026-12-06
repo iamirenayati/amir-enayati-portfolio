@@ -17,11 +17,12 @@ interface RateBucket {
   hourTimestamps: number[];
 }
 
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
+const FALLBACK_GROQ_MODELS = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b'];
 const MAX_BODY_BYTES = 8192;
 const MAX_HISTORY_MESSAGES = 10;
 const MAX_MESSAGE_CHARS = 500;
-const MAX_OUTPUT_TOKENS = 512;
+const MAX_OUTPUT_TOKENS = 1024;
 const MINUTE_LIMIT = 15;
 const HOUR_LIMIT = 60;
 const GROQ_TIMEOUT_MS = 20000;
@@ -267,16 +268,14 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
     });
   }
 
-  const model = env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL;
+  const primaryModel = env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL;
+  const candidateModels = [...new Set([primaryModel, ...FALLBACK_GROQ_MODELS])];
 
-  try {
-    const groqResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+  let lastStatus = 0;
+
+  for (const model of candidateModels) {
+    try {
+      const requestBody: Record<string, unknown> = {
         model,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
@@ -285,33 +284,87 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
         temperature: 0.3,
         max_tokens: MAX_OUTPUT_TOKENS,
         stream: true,
-      }),
-      signal: AbortSignal.timeout(GROQ_TIMEOUT_MS),
-    });
+      };
 
-    if (!groqResponse.ok || !groqResponse.body) {
+      if (model.startsWith('openai/gpt-oss')) {
+        requestBody.reasoning_effort = 'low';
+      }
+
+      const groqResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestBody),
+        signal: AbortSignal.timeout(GROQ_TIMEOUT_MS),
+      });
+
+      if (groqResponse.ok && groqResponse.body) {
+        return new Response(createSseStream(groqResponse.body), {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/event-stream; charset=utf-8',
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'X-Content-Type-Options': 'nosniff',
+          },
+        });
+      }
+
+      lastStatus = groqResponse.status;
+      if (groqResponse.status === 404 || groqResponse.status === 400) {
+        continue;
+      }
+
       return jsonResponse({
         fallback: true,
         reason: `groq_status_${groqResponse.status}`,
         reply: getFallbackAnswer(lastUserMessage),
       });
+    } catch {
+      return jsonResponse({
+        fallback: true,
+        reason: 'groq_network_error',
+        reply: getFallbackAnswer(lastUserMessage),
+      });
     }
-
-    return new Response(createSseStream(groqResponse.body), {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/event-stream; charset=utf-8',
-        'Cache-Control': 'no-cache, no-store, must-revalidate',
-        'X-Content-Type-Options': 'nosniff',
-      },
-    });
-  } catch {
-    return jsonResponse({
-      fallback: true,
-      reason: 'groq_network_error',
-      reply: getFallbackAnswer(lastUserMessage),
-    });
   }
+
+  return jsonResponse({
+    fallback: true,
+    reason: `groq_status_${lastStatus || 404}`,
+    reply: getFallbackAnswer(lastUserMessage),
+  });
+}
+
+async function handleHealth(url: URL, env: Env): Promise<Response> {
+  const apiKey = env.GROQ_API_KEY?.trim();
+  const basePayload: Record<string, unknown> = {
+    ok: true,
+    model: env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL,
+    aiConfigured: Boolean(apiKey),
+  };
+
+  if (url.searchParams.get('check') === 'models' && apiKey) {
+    try {
+      const modelsRes = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: { Authorization: `Bearer ${apiKey}` },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (modelsRes.ok) {
+        const parsed = (await modelsRes.json()) as { data?: Array<{ id?: string }> };
+        basePayload.availableModels = (parsed.data ?? [])
+          .map((item) => item.id)
+          .filter((id): id is string => typeof id === 'string');
+      } else {
+        basePayload.modelsCheckStatus = modelsRes.status;
+      }
+    } catch {
+      basePayload.modelsCheckStatus = 'network_error';
+    }
+  }
+
+  return jsonResponse(basePayload);
 }
 
 export default {
@@ -319,11 +372,7 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/health') {
-      return jsonResponse({
-        ok: true,
-        model: env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL,
-        aiConfigured: Boolean(env.GROQ_API_KEY?.trim()),
-      });
+      return handleHealth(url, env);
     }
 
     if (url.pathname === '/api/chat') {

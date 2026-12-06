@@ -24,7 +24,7 @@ Minimalist, high-speed personal portfolio for **Amir Hossein Enayati** (Applied 
    Create a `.dev.vars` file (ignored by Git) based on `.env.example`:
    ```env
    GROQ_API_KEY=your_groq_api_key_here
-   GROQ_MODEL=llama-3.3-70b-versatile
+   GROQ_MODEL=openai/gpt-oss-120b
    ```
    > Never prefix secrets with `VITE_` and never commit `.env` or `.dev.vars`.
 
@@ -59,7 +59,7 @@ Minimalist, high-speed personal portfolio for **Amir Hossein Enayati** (Applied 
    ```
 
 4. **Change the Groq model:**
-   Update `vars.GROQ_MODEL` in `wrangler.jsonc` (default: `llama-3.3-70b-versatile`) and redeploy.
+   Update `vars.GROQ_MODEL` in `wrangler.jsonc` (default: `openai/gpt-oss-120b`) and redeploy.
 
 ---
 
