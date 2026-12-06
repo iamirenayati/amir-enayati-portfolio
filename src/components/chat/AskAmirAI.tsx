@@ -16,6 +16,127 @@ import { SectionHeader } from '../ui/SectionHeader';
 
 const MAX_INPUT_CHARS = 500;
 
+function isPrimaryPersian(text: string): boolean {
+  const persianMatches = text.match(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g) ?? [];
+  const latinMatches = text.match(/[A-Za-z]/g) ?? [];
+  if (persianMatches.length === 0) return false;
+  return persianMatches.length >= latinMatches.length;
+}
+
+function renderInlineFormatting(line: string) {
+  const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return tokens.map((token, idx) => {
+    if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-white">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (token.startsWith('`') && token.endsWith('`') && token.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono-tech text-[12px] text-violet-200"
+        >
+          {token.slice(1, -1)}
+        </code>
+      );
+    }
+    return token;
+  });
+}
+
+function FormattedChatContent({ content }: { content: string }) {
+  const lines = content.split(/\r?\n/);
+  const blocks: Array<
+    | { type: 'paragraph'; text: string }
+    | { type: 'table'; headers: string[]; rows: string[][] }
+  > = [];
+
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i] ?? '';
+    const nextLine = lines[i + 1] ?? '';
+    const isTableHeader =
+      line.trim().startsWith('|') &&
+      nextLine.trim().startsWith('|') &&
+      /^\|[\s:|-]+\|?$/.test(nextLine.trim());
+
+    if (isTableHeader) {
+      const parseCells = (row: string) =>
+        row
+          .trim()
+          .replace(/^\|/, '')
+          .replace(/\|$/, '')
+          .split('|')
+          .map((c) => c.trim());
+
+      const headers = parseCells(line);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length && (lines[i] ?? '').trim().startsWith('|')) {
+        rows.push(parseCells(lines[i] ?? ''));
+        i += 1;
+      }
+      blocks.push({ type: 'table', headers, rows });
+      continue;
+    }
+
+    blocks.push({ type: 'paragraph', text: line });
+    i += 1;
+  }
+
+  return (
+    <div className="space-y-1.5">
+      {blocks.map((block, idx) => {
+        if (block.type === 'table') {
+          return (
+            <div key={idx} className="my-2 overflow-x-auto rounded-xl border border-white/[0.08]">
+              <table className="w-full border-collapse text-xs">
+                <thead className="bg-white/[0.04] text-zinc-200">
+                  <tr>
+                    {block.headers.map((h, hIdx) => (
+                      <th
+                        key={hIdx}
+                        scope="col"
+                        className="border-b border-white/[0.08] px-3 py-2 font-semibold"
+                      >
+                        {renderInlineFormatting(h)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06]">
+                  {block.rows.map((row, rIdx) => (
+                    <tr key={rIdx}>
+                      {row.map((cell, cIdx) => (
+                        <td key={cIdx} className="px-3 py-2 align-top text-zinc-300">
+                          {renderInlineFormatting(cell)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
+        if (!block.text.trim()) {
+          return <div key={idx} className="h-1.5" />;
+        }
+
+        return (
+          <p key={idx} className="leading-relaxed">
+            {renderInlineFormatting(block.text)}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 const INITIAL_ASSISTANT_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
@@ -279,7 +400,7 @@ export function AskAmirAI() {
             >
               {messages.map((message) => {
                 const isUser = message.role === 'user';
-                const isPersian = detectPersian(message.content);
+                const isPersian = isPrimaryPersian(message.content);
                 const isWaitingFirstToken =
                   !isUser && isStreaming && !message.content;
 
@@ -299,11 +420,11 @@ export function AskAmirAI() {
                     <div
                       dir={isPersian ? 'rtl' : 'ltr'}
                       lang={isPersian ? 'fa' : 'en'}
-                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap sm:max-w-[78%] ${
+                      className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed sm:max-w-[80%] ${
                         isPersian ? 'font-persian text-right' : 'text-left'
                       } ${
                         isUser
-                          ? 'border border-[#8B5CF6]/40 bg-[#8B5CF6]/20 text-white'
+                          ? 'border border-[#8B5CF6]/40 bg-[#8B5CF6]/20 text-white whitespace-pre-wrap'
                           : 'border border-white/[0.08] bg-[#14141E] text-zinc-200'
                       }`}
                     >
@@ -312,8 +433,10 @@ export function AskAmirAI() {
                           <Loader2 className="h-3.5 w-3.5 animate-spin text-[#8B5CF6]" />
                           <span>Thinking...</span>
                         </span>
-                      ) : (
+                      ) : isUser ? (
                         message.content
+                      ) : (
+                        <FormattedChatContent content={message.content} />
                       )}
                     </div>
 
