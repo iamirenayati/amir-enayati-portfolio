@@ -1,0 +1,279 @@
+{
+  "identity": {
+    "firstName": "Amir Hossein",
+    "lastName": "Enayati",
+    "fullName": "Amir Hossein Enayati",
+    "headline": "Applied AI Engineer & AI-Native Builder",
+    "pillars": [
+      "Applied AI Engineer",
+      "AI-Native Product Builder",
+      "Agentic Systems & Automation"
+    ],
+    "heroStatement": "I turn complex problems into practical AI-powered products.",
+    "location": "Tehran, Iran · Open to remote work",
+    "resumeUrl": "/Amir-Hossein-Enayati-Resume.pdf",
+    "resumeFileName": "Amir-Hossein-Enayati-Resume.pdf",
+    "contact": {
+      "email": "iAmirhosseinenayati@gmail.com",
+      "github": "https://github.com/iamirenayati/",
+      "linkedin": "https://www.linkedin.com/in/amir-hossein-enayati/"
+    }
+  },
+  "about": {
+    "summary": "I combine business process experience with graduate AI studies to build practical AI tools. My focus is turning ambiguous workflows into working prototypes through research, agentic coding, local language models and iterative validation.",
+    "engineeringFocus": [
+      "Research & problem framing",
+      "Iterative agentic development",
+      "Privacy & human oversight"
+    ]
+  },
+  "technicalFocus": [
+    {
+      "id": "applied-ai",
+      "label": "Applied AI",
+      "items": ["LLMs", "RAG", "MCP", "AI agents", "Local AI"]
+    },
+    {
+      "id": "development-automation",
+      "label": "Development & Automation",
+      "items": ["Python", "SQL", "REST APIs", "n8n", "Git"]
+    },
+    {
+      "id": "ai-assisted-engineering",
+      "label": "AI-Assisted Engineering",
+      "items": ["Claude Code", "OpenAI Codex", "Iterative agent loops"]
+    },
+    {
+      "id": "additional-exposure",
+      "label": "Additional Exposure",
+      "items": ["LangGraph", "LangChain", "Ollama", "Docker", "LoRA / QLoRA"]
+    }
+  ],
+  "experience": [
+    {
+      "id": "independent-ai-engineer",
+      "role": "Independent AI Engineer",
+      "organization": "Freelance · Pardis Technology Park ecosystem",
+      "location": "Pardis Technology Park",
+      "period": "May 2026 - Present",
+      "group": "professional",
+      "highlights": [
+        "Prototype AI-powered tools with local models, agent workflows and API integrations.",
+        "Research and adapt open-source AI frameworks using AI-assisted software development."
+      ]
+    },
+    {
+      "id": "process-automation-specialist",
+      "role": "Process Automation Specialist",
+      "organization": "NetBina",
+      "location": "Tehran",
+      "period": "Oct 2025 - Apr 2026",
+      "group": "professional",
+      "highlights": [
+        "Developed workflow automations and explored LLM integrations using Python, APIs, MCP and n8n.",
+        "Worked on document routing and email triage to streamline business workflows."
+      ]
+    },
+    {
+      "id": "operations-process-manager",
+      "role": "Operations Process Manager",
+      "organization": "Miare",
+      "location": "Sharif Innovation Station",
+      "period": "Nov 2024 - Sep 2025",
+      "group": "professional",
+      "highlights": [
+        "Analyzed fleet performance using SQL and Apache Superset dashboards.",
+        "Applied Python clustering techniques to fleet allocation and automated recurring reporting and alerts."
+      ]
+    },
+    {
+      "id": "data-science-lab-researcher",
+      "role": "Data Science Lab Researcher",
+      "organization": "Iran University of Science & Technology",
+      "location": "Tehran",
+      "period": "Feb - May 2023",
+      "group": "earlier",
+      "highlights": [
+        "Analyzed research datasets with Python and statistical methods; explored LLM-assisted reporting."
+      ]
+    },
+    {
+      "id": "head-ta-programming",
+      "role": "Head TA · Programming",
+      "organization": "Iran University of Science & Technology",
+      "location": "Tehran",
+      "period": "Sep 2022 - Jan 2023",
+      "group": "earlier",
+      "highlights": [
+        "Mentored 100+ students in Python and algorithm design; led review sessions and graded assignments."
+      ]
+    },
+    {
+      "id": "computer-vision-intern",
+      "role": "Computer Vision Intern",
+      "organization": "Iran University of Science & Technology",
+      "location": "Tehran",
+      "period": "Summer 2022",
+      "group": "earlier",
+      "highlights": [
+        "Developed PyTorch segmentation models for medical imaging research."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "supportpilot-ai",
+      "title": "SupportPilot AI",
+      "subtitle": "Persian-first Omnichannel Support Agent",
+      "category": "featured",
+      "statusBadge": "Open-Source-Based · Portfolio Prototype",
+      "icon": "headset",
+      "description": "Customer support prototype for policy-grounded RAG, order lookup and a unified web, Telegram and Instagram inbox with human handoff and simulated channel flows.",
+      "tags": ["Agentic RAG", "Tool Calling", "Human-in-the-loop"]
+    },
+    {
+      "id": "datapilot-ai",
+      "title": "DataPilot AI",
+      "subtitle": "Agentic Business Intelligence & Data Analyst",
+      "category": "featured",
+      "statusBadge": "Open-Source-Based · Portfolio Prototype",
+      "icon": "database",
+      "description": "Natural-language analytics prototype for schema-aware Text-to-SQL, read-only query validation, interactive charts and synthetic retail and logistics data.",
+      "tags": ["Text-to-SQL", "SQL Safety", "BI", "Evaluation"]
+    },
+    {
+      "id": "dasta",
+      "title": "DASTA",
+      "subtitle": "Privacy-first AI Meeting Assistant",
+      "category": "featured",
+      "statusBadge": "Local AI · Desktop Prototype",
+      "icon": "mic",
+      "description": "A desktop prototype for local meeting transcription, summarization and MCP-based calendar and reminder integrations.",
+      "tags": ["Local transcription", "Summarization", "MCP"]
+    },
+    {
+      "id": "brain-tumor-decision-support",
+      "title": "Brain Tumor Decision-Support",
+      "subtitle": "RAG & Agent-Guided Medical Knowledge Retrieval",
+      "category": "additional",
+      "statusBadge": "Academic Thesis",
+      "icon": "brain",
+      "description": "Explored RAG using a custom knowledge base and agent-guided retrieval for brain tumor research.",
+      "tags": ["RAG", "Agentic Retrieval", "Academic Thesis"]
+    },
+    {
+      "id": "client-care-email-automation",
+      "title": "Client Care Email Automation",
+      "subtitle": "Triage, Routing & Draft Generation",
+      "category": "additional",
+      "statusBadge": "n8n / LLM",
+      "icon": "mail",
+      "description": "Developed email classification, routing and contextual reply drafts for human review.",
+      "tags": ["n8n", "LLM", "Human Review"]
+    },
+    {
+      "id": "fleet-allocation-optimization",
+      "title": "Fleet Allocation Optimization",
+      "subtitle": "Operational Clustering & Coverage Analysis",
+      "category": "additional",
+      "statusBadge": "Python / SQL",
+      "icon": "map",
+      "description": "Applied clustering to operational data for fleet allocation and service-area coverage.",
+      "tags": ["Python", "SQL", "Clustering"]
+    },
+    {
+      "id": "villaone",
+      "title": "VillaOne",
+      "subtitle": "Hospitality & Stay Booking Concept",
+      "category": "prototype",
+      "statusBadge": "Pre-launch · Not yet launched",
+      "isPreLaunch": true,
+      "icon": "building",
+      "description": "Luxury villa rentals and premium stay booking.",
+      "tags": ["Pre-launch Prototype", "Product Concept"]
+    },
+    {
+      "id": "vetguard",
+      "title": "VetGuard",
+      "subtitle": "Pet Care & Veterinary Platform Concept",
+      "category": "prototype",
+      "statusBadge": "Pre-launch · Not yet launched",
+      "isPreLaunch": true,
+      "icon": "heart-pulse",
+      "description": "Pet services, product shopping and veterinary appointment booking.",
+      "tags": ["Pre-launch Prototype", "Product Concept"]
+    },
+    {
+      "id": "varaq",
+      "title": "Varaq",
+      "subtitle": "Digital Bookstore Concept",
+      "category": "prototype",
+      "statusBadge": "Pre-launch · Not yet launched",
+      "isPreLaunch": true,
+      "icon": "book-open",
+      "description": "Online bookstore for browsing and buying books.",
+      "tags": ["Pre-launch Prototype", "Product Concept"]
+    }
+  ],
+  "education": [
+    {
+      "id": "msc-ai",
+      "degree": "M.Sc. Artificial Intelligence",
+      "institution": "Shahid Beheshti University",
+      "period": "2025 - Present",
+      "status": "In Progress"
+    },
+    {
+      "id": "bsc-ie",
+      "degree": "B.Sc. Industrial Engineering",
+      "institution": "Iran University of Science & Technology",
+      "period": "2020 - 2025",
+      "status": "Completed"
+    }
+  ],
+  "research": [
+    {
+      "id": "knowledge-distillation-survey",
+      "title": "Trends in Knowledge Distillation: A Survey on Reinforcement Learning and Beyond",
+      "details": "Co-author with Dr. Babak Amiri",
+      "year": "2024",
+      "status": "Manuscript"
+    }
+  ],
+  "training": [
+    {
+      "id": "vanderbilt-ai-agents",
+      "title": "AI Agent Developer Specialization",
+      "provider": "Vanderbilt University / Coursera"
+    },
+    {
+      "id": "ibm-data-science",
+      "title": "IBM Data Science Professional Certificate",
+      "provider": "IBM / Coursera"
+    },
+    {
+      "id": "deeplearning-ml",
+      "title": "Machine Learning Specialization",
+      "provider": "DeepLearning.AI / Coursera"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Persian",
+      "proficiency": "Native"
+    },
+    {
+      "name": "English",
+      "proficiency": "Professional working proficiency"
+    }
+  ],
+  "suggestedQuestions": [
+    "Tell me about Amir.",
+    "What makes Amir a strong AI engineer?",
+    "What AI projects has he built?",
+    "How does he use AI coding agents?",
+    "What is his experience with RAG and MCP?",
+    "Is Amir a good fit for an Applied AI role?",
+    "What is Amir currently learning?"
+  ]
+}
