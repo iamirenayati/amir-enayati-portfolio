@@ -312,7 +312,11 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
       }
 
       lastStatus = groqResponse.status;
-      if (groqResponse.status === 404 || groqResponse.status === 400) {
+      if (
+        groqResponse.status === 404 ||
+        groqResponse.status === 400 ||
+        groqResponse.status === 429
+      ) {
         continue;
       }
 

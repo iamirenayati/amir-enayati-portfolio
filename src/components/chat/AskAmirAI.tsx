@@ -24,13 +24,20 @@ function isPrimaryPersian(text: string): boolean {
 }
 
 function renderInlineFormatting(line: string) {
-  const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const tokens = line.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`)/g);
   return tokens.map((token, idx) => {
     if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
       return (
         <strong key={idx} className="font-semibold text-white">
           {token.slice(2, -2)}
         </strong>
+      );
+    }
+    if (token.startsWith('*') && token.endsWith('*') && token.length > 2) {
+      return (
+        <em key={idx} className="italic text-zinc-200">
+          {token.slice(1, -1)}
+        </em>
       );
     }
     if (token.startsWith('`') && token.endsWith('`') && token.length > 2) {
@@ -123,8 +130,42 @@ function FormattedChatContent({ content }: { content: string }) {
           );
         }
 
-        if (!block.text.trim()) {
+        const trimmed = block.text.trim();
+        if (!trimmed) {
           return <div key={idx} className="h-1.5" />;
+        }
+
+        const headingMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+        if (headingMatch) {
+          return (
+            <h4 key={idx} className="pt-1 text-sm font-semibold text-white">
+              {renderInlineFormatting(headingMatch[1])}
+            </h4>
+          );
+        }
+
+        if (trimmed.startsWith('>')) {
+          return (
+            <blockquote
+              key={idx}
+              className="border-s-2 border-[#8B5CF6]/60 ps-3 text-xs leading-relaxed text-zinc-300"
+            >
+              {renderInlineFormatting(trimmed.replace(/^>\s*/, ''))}
+            </blockquote>
+          );
+        }
+
+        const bulletMatch = trimmed.match(/^[-•*]\s+(.+)$/);
+        if (bulletMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-2 ps-1 leading-relaxed">
+              <span
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B5CF6]"
+                aria-hidden="true"
+              />
+              <span>{renderInlineFormatting(bulletMatch[1])}</span>
+            </div>
+          );
         }
 
         return (
