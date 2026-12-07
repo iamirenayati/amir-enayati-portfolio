@@ -20,19 +20,19 @@ function StaticCoreEmblem() {
       <div className="absolute h-56 w-56 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--primary)_22%,transparent)_0%,transparent_72%)]" />
       <svg
         viewBox="0 0 320 320"
-        className="h-[82%] w-[82%] max-h-[340px] max-w-[340px]"
+        className="h-[84%] w-[84%] max-h-[340px] max-w-[340px]"
       >
         <defs>
-          <radialGradient id="coreWarmPearl" cx="36%" cy="30%" r="68%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
-            <stop offset="42%" stopColor="var(--secondary)" stopOpacity="0.92" />
-            <stop offset="78%" stopColor="var(--primary)" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="var(--card-foreground)" stopOpacity="0.82" />
+          <radialGradient id="coreWarmGallery" cx="35%" cy="28%" r="70%">
+            <stop offset="0%" stopColor="#FAF9F5" />
+            <stop offset="28%" stopColor="#535146" />
+            <stop offset="68%" stopColor="#262320" />
+            <stop offset="100%" stopColor="#141413" />
           </radialGradient>
           <linearGradient id="ringTerracotta" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.95" />
-            <stop offset="55%" stopColor="var(--chart-2)" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#C96442" />
+            <stop offset="55%" stopColor="#9C87F5" />
+            <stop offset="100%" stopColor="#C96442" stopOpacity="0.45" />
           </linearGradient>
         </defs>
 
@@ -41,8 +41,9 @@ function StaticCoreEmblem() {
           cy="160"
           r="128"
           fill="none"
-          stroke="var(--border)"
-          strokeWidth="1"
+          stroke="#B4B2A7"
+          strokeOpacity="0.6"
+          strokeWidth="1.1"
           strokeDasharray="3 6"
         />
         <ellipse
@@ -53,7 +54,7 @@ function StaticCoreEmblem() {
           transform="rotate(-28 160 160)"
           fill="none"
           stroke="url(#ringTerracotta)"
-          strokeWidth="1.7"
+          strokeWidth="2.1"
         />
         <ellipse
           cx="160"
@@ -62,9 +63,9 @@ function StaticCoreEmblem() {
           ry="44"
           transform="rotate(34 160 160)"
           fill="none"
-          stroke="var(--secondary-foreground)"
-          strokeOpacity="0.55"
-          strokeWidth="1.2"
+          stroke="#3D3929"
+          strokeOpacity="0.7"
+          strokeWidth="1.5"
         />
         <ellipse
           cx="160"
@@ -73,26 +74,27 @@ function StaticCoreEmblem() {
           ry="34"
           transform="rotate(86 160 160)"
           fill="none"
-          stroke="var(--chart-2)"
-          strokeOpacity="0.65"
-          strokeWidth="1.2"
+          stroke="#9C87F5"
+          strokeOpacity="0.75"
+          strokeWidth="1.4"
         />
         <circle
           cx="160"
           cy="160"
           r="52"
-          fill="url(#coreWarmPearl)"
-          stroke="var(--border)"
-          strokeWidth="1.2"
+          fill="url(#coreWarmGallery)"
+          stroke="#C96442"
+          strokeOpacity="0.65"
+          strokeWidth="1.4"
         />
         <polygon
           points="160,104 208,132 208,188 160,216 112,188 112,132"
           fill="none"
-          stroke="var(--secondary-foreground)"
-          strokeOpacity="0.4"
-          strokeWidth="1"
+          stroke="#535146"
+          strokeOpacity="0.55"
+          strokeWidth="1.1"
         />
-        <circle cx="248" cy="110" r="5" fill="var(--primary)" />
+        <circle cx="248" cy="110" r="5.5" fill="#C96442" />
       </svg>
     </div>
   );

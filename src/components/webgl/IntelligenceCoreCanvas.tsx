@@ -149,22 +149,23 @@ export default function IntelligenceCoreCanvas({
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // 1. Sculpted ceramic-pearl / brushed bronze nucleus (indexed sphere for mirror-smooth normals)
+    // 1. Sculpted dark obsidian-bronze ceramic nucleus in Light Mode (high contrast on #FAF9F5)
+    // and warm espresso-bronze in Dark Mode, with mirror-smooth studio reflections.
     const nucleusGeo = new THREE.SphereGeometry(0.98, 64, 64);
     const posAttr = nucleusGeo.attributes.position;
     const basePositions = new Float32Array(posAttr.array.length);
     basePositions.set(posAttr.array as Float32Array);
 
     const nucleusMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(initialDark ? '#2a2623' : '#ece6dc'),
-      metalness: initialDark ? 0.92 : 0.72,
-      roughness: initialDark ? 0.14 : 0.15,
+      color: new THREE.Color(initialDark ? '#2a2421' : '#1e1b18'),
+      metalness: initialDark ? 0.9 : 0.86,
+      roughness: initialDark ? 0.14 : 0.16,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
+      clearcoatRoughness: 0.05,
       reflectivity: 1.0,
-      envMapIntensity: initialDark ? 2.1 : 1.75,
-      emissive: new THREE.Color(initialDark ? '#7c2d12' : '#c96442'),
-      emissiveIntensity: initialDark ? 0.18 : 0.07,
+      envMapIntensity: initialDark ? 2.1 : 2.2,
+      emissive: new THREE.Color(initialDark ? '#7c2d12' : '#4a1d11'),
+      emissiveIntensity: initialDark ? 0.22 : 0.16,
     });
     const nucleusMesh = new THREE.Mesh(nucleusGeo, nucleusMat);
     rootGroup.add(nucleusMesh);
@@ -176,29 +177,29 @@ export default function IntelligenceCoreCanvas({
     const cageMat = new THREE.LineBasicMaterial({
       color: new THREE.Color(initialDark ? '#d97757' : '#535146'),
       transparent: true,
-      opacity: initialDark ? 0.28 : 0.24,
+      opacity: initialDark ? 0.3 : 0.34,
     });
     const cageLines = new THREE.LineSegments(cageEdgesGeo, cageMat);
     rootGroup.add(cageLines);
 
-    // 3. Three distinct metallic gyroscopic orbital rings (Terracotta, Espresso Ink, Champagne)
+    // 3. Three vivid metallic gyroscopic orbital rings (Terracotta, Espresso Ink, Iris)
     const ringMatTerracotta = new THREE.MeshStandardMaterial({
       color: new THREE.Color(initialDark ? '#d97757' : '#c96442'),
-      metalness: 0.85,
-      roughness: 0.18,
-      envMapIntensity: 1.8,
+      metalness: 0.72,
+      roughness: 0.22,
+      envMapIntensity: 1.6,
     });
     const ringMatInk = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(initialDark ? '#c3c0b6' : '#28261b'),
-      metalness: 0.88,
-      roughness: 0.2,
-      envMapIntensity: 1.7,
+      color: new THREE.Color(initialDark ? '#c3c0b6' : '#141413'),
+      metalness: 0.78,
+      roughness: 0.24,
+      envMapIntensity: 1.6,
     });
     const ringMatIris = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#9c87f5'),
-      metalness: 0.8,
-      roughness: 0.2,
-      envMapIntensity: 1.7,
+      color: new THREE.Color(initialDark ? '#9c87f5' : '#7c65e6'),
+      metalness: 0.7,
+      roughness: 0.24,
+      envMapIntensity: 1.6,
     });
 
     const ringSpecs = [
@@ -239,16 +240,19 @@ export default function IntelligenceCoreCanvas({
       envTexture = nextEnv;
 
       ambient.intensity = isDark ? 0.35 : 0.7;
-      nucleusMat.color.set(isDark ? '#2a2623' : '#ece6dc');
-      nucleusMat.metalness = isDark ? 0.92 : 0.72;
-      nucleusMat.emissive.set(isDark ? '#7c2d12' : '#c96442');
-      nucleusMat.emissiveIntensity = isDark ? 0.18 : 0.07;
+      nucleusMat.color.set(isDark ? '#2a2421' : '#1e1b18');
+      nucleusMat.metalness = isDark ? 0.9 : 0.86;
+      nucleusMat.emissive.set(isDark ? '#7c2d12' : '#4a1d11');
+      nucleusMat.emissiveIntensity = isDark ? 0.22 : 0.16;
 
       cageMat.color.set(isDark ? '#d97757' : '#535146');
-      cageMat.opacity = isDark ? 0.28 : 0.24;
+      cageMat.opacity = isDark ? 0.3 : 0.34;
 
       ringMatTerracotta.color.set(isDark ? '#d97757' : '#c96442');
-      ringMatInk.color.set(isDark ? '#c3c0b6' : '#28261b');
+      ringMatInk.color.set(isDark ? '#c3c0b6' : '#141413');
+      ringMatIris.color.set(isDark ? '#9c87f5' : '#7c65e6');
+
+      renderer.render(scene, camera);
     };
 
     const classObserver = new MutationObserver(() => {
