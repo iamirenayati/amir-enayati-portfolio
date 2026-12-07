@@ -125,12 +125,12 @@ export function IntelligenceCoreStage({
 
   return (
     <figure className="relative flex flex-col">
-      <div className="relative aspect-square w-full max-h-[440px] overflow-hidden border border-border bg-sidebar bg-[radial-gradient(circle_at_50%_42%,color-mix(in_srgb,var(--primary)_14%,transparent)_0%,color-mix(in_srgb,var(--chart-2)_7%,transparent)_46%,transparent_78%)]">
+      <div className="relative aspect-square w-full max-h-[440px] overflow-hidden border border-input bg-sidebar shadow-[0_1px_2px_rgba(20,20,19,0.06)] bg-[radial-gradient(circle_at_50%_42%,color-mix(in_srgb,var(--primary)_14%,transparent)_0%,color-mix(in_srgb,var(--chart-2)_7%,transparent)_46%,transparent_78%)]">
         {/* Corner precision ticks */}
-        <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-2.5 w-2.5 border-l border-t border-input" />
-        <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 border-r border-t border-input" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-input" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-2.5 w-2.5 border-b border-r border-input" />
+        <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l-2 border-t-2 border-card-foreground/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r-2 border-t-2 border-card-foreground/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b-2 border-l-2 border-card-foreground/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-3 w-3 border-b-2 border-r-2 border-card-foreground/45" />
 
         {enableWebGL ? (
           <Suspense fallback={<StaticCoreEmblem />}>
@@ -144,9 +144,9 @@ export function IntelligenceCoreStage({
         )}
       </div>
 
-      <figcaption className="mt-3 flex items-center justify-between border-t border-border pt-2.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+      <figcaption className="mt-3 flex items-center justify-between border-t border-border pt-2.5 font-mono-tech text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
         <span>The Intelligence Core</span>
-        <span className="text-foreground">Research · Reasoning · Creation</span>
+        <span className="text-card-foreground">Research · Reasoning · Creation</span>
       </figcaption>
     </figure>
   );

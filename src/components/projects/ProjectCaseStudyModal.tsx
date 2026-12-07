@@ -43,13 +43,13 @@ export function ProjectCaseStudyModal({
           onClose();
         }
       }}
-      className="case-study-dialog m-auto max-h-[90dvh] w-[min(94vw,860px)] overflow-y-auto border border-border bg-popover p-0 text-popover-foreground shadow-2xl"
+      className="case-study-dialog m-auto max-h-[90dvh] w-[min(94vw,860px)] overflow-y-auto border border-input bg-popover p-0 text-popover-foreground shadow-2xl"
     >
       {project ? (
         <div className="p-6 sm:p-8 lg:p-10">
           <div className="flex items-start justify-between gap-4 border-b border-border pb-5">
             <div>
-              <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.16em] text-primary">
+              <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 {project.statusBadge}
               </p>
               <h2
@@ -58,14 +58,14 @@ export function ProjectCaseStudyModal({
               >
                 {project.title}
               </h2>
-              <p className="mt-1 text-sm text-muted-foreground">{project.subtitle}</p>
+              <p className="mt-1 text-base font-medium text-muted-foreground">{project.subtitle}</p>
             </div>
 
             <button
               type="button"
               onClick={onClose}
               aria-label="Close case study"
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center border border-border bg-sidebar text-card-foreground transition-colors hover:border-primary hover:text-primary"
+              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center border border-input bg-sidebar text-card-foreground transition-colors hover:border-primary hover:text-primary"
             >
               <X className="h-4 w-4" />
             </button>
@@ -73,10 +73,10 @@ export function ProjectCaseStudyModal({
 
           <div className="mt-6 space-y-7">
             <div>
-              <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Overview
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-foreground sm:text-base">
+              <p className="mt-2.5 text-base leading-relaxed text-foreground">
                 {project.caseStudy?.overview ?? project.description}
               </p>
             </div>
@@ -115,7 +115,7 @@ export function ProjectCaseStudyModal({
 
             {project.caseStudy?.diagramType ? (
               <div>
-                <h3 className="mb-3 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                <h3 className="mb-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Architecture Flow
                 </h3>
                 <ArchitectureSchematic
@@ -126,9 +126,9 @@ export function ProjectCaseStudyModal({
                   {project.caseStudy.architectureSteps.map((step, idx) => (
                     <li
                       key={step}
-                      className="flex items-start gap-3 border border-border bg-sidebar p-3 text-xs leading-relaxed text-card-foreground"
+                      className="flex items-start gap-3 border border-border bg-sidebar p-3.5 text-sm leading-relaxed text-card-foreground"
                     >
-                      <span className="font-mono-tech font-medium text-primary">
+                      <span className="font-mono-tech font-semibold text-primary">
                         0{idx + 1}
                       </span>
                       <span>{step}</span>
@@ -140,17 +140,17 @@ export function ProjectCaseStudyModal({
 
             {project.caseStudy?.technicalHighlights.length ? (
               <div>
-                <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   Technical Highlights
                 </h3>
                 <ul className="mt-3 space-y-2">
                   {project.caseStudy.technicalHighlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm text-foreground"
+                      className="flex items-start gap-2.5 text-[15px] leading-relaxed text-foreground sm:text-base"
                     >
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-primary"
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-primary"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -160,11 +160,11 @@ export function ProjectCaseStudyModal({
               </div>
             ) : null}
 
-            <div className="border border-border bg-sidebar p-4">
-              <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.16em] text-primary">
+            <div className="border border-input/80 bg-sidebar p-4">
+              <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 Implementation Status
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-foreground sm:text-sm">
+              <p className="mt-1.5 text-sm leading-relaxed text-foreground sm:text-[15px]">
                 {project.caseStudy?.implementationStatus ?? project.statusBadge}
               </p>
             </div>
@@ -174,7 +174,7 @@ export function ProjectCaseStudyModal({
                 {project.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="border border-border bg-sidebar px-2.5 py-1 font-mono-tech text-[11px] text-foreground"
+                    className="border border-input/70 bg-sidebar px-3 py-1 font-mono-tech text-xs font-medium text-foreground"
                   >
                     {tag}
                   </li>

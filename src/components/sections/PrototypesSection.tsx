@@ -28,13 +28,13 @@ export function PrototypesSection() {
             subtitle="Early-stage commercial builds in exploration—documented transparently without fabricated screenshots or live launch claims."
           />
 
-          <div className="mb-12 inline-flex w-fit items-center gap-2 border border-primary/35 bg-primary/10 px-3.5 py-2 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-primary lg:mb-14">
-            <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="mb-12 inline-flex w-fit items-center gap-2 border border-primary/60 bg-primary/10 px-4 py-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-primary lg:mb-14">
+            <FlaskConical className="h-4 w-4" aria-hidden="true" />
             <span>Pre-launch · Not yet launched</span>
           </div>
         </div>
 
-        <div className="gsap-reveal grid divide-y divide-border border-y border-border bg-sidebar/50 md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="gsap-reveal grid divide-y divide-border border border-border bg-sidebar/60 shadow-[0_1px_2px_rgba(20,20,19,0.04)] md:grid-cols-3 md:divide-x md:divide-y-0">
           {prototypes.map((project, idx) => {
             const Icon = PROTOTYPE_ICONS[project.icon] ?? Building2;
             return (
@@ -44,7 +44,7 @@ export function PrototypesSection() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-xs text-muted-foreground">
+                    <span className="font-mono-tech text-[13px] font-semibold text-muted-foreground">
                       0{idx + 1}
                     </span>
                     <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
@@ -53,12 +53,12 @@ export function PrototypesSection() {
                   <h3 className="font-display mt-6 text-2xl font-bold text-card-foreground">
                     {project.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-foreground">
+                  <p className="mt-2.5 text-[15px] leading-relaxed text-foreground sm:text-base">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="mt-8 border-t border-border pt-4 font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-primary">
+                <div className="mt-8 border-t border-border pt-4 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                   {project.statusBadge}
                 </div>
               </article>

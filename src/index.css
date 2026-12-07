@@ -5,24 +5,24 @@
 :root {
   color-scheme: light;
   --background: #faf9f5;
-  --foreground: #3d3929;
+  --foreground: #2b281e;
   --card: #faf9f5;
-  --card-foreground: #141413;
+  --card-foreground: #121211;
   --popover: #ffffff;
-  --popover-foreground: #28261b;
-  --primary: #c96442;
+  --popover-foreground: #1e1c14;
+  --primary: #c45835;
   --primary-foreground: #ffffff;
   --secondary: #e9e6dc;
-  --secondary-foreground: #535146;
+  --secondary-foreground: #3f3d33;
   --muted: #ede9de;
-  --muted-foreground: #83827d;
+  --muted-foreground: #5c5a52;
   --accent: #e9e6dc;
-  --accent-foreground: #28261b;
+  --accent-foreground: #1e1c14;
   --destructive: #141413;
   --destructive-foreground: #ffffff;
-  --border: #dad9d4;
-  --input: #b4b2a7;
-  --ring: #c96442;
+  --border: #c5c2b6;
+  --input: #9a978a;
+  --ring: #c45835;
   --chart-1: #b05730;
   --chart-2: #9c87f5;
   --chart-3: #ded8c4;
@@ -42,24 +42,24 @@
 .dark {
   color-scheme: dark;
   --background: #262624;
-  --foreground: #c3c0b6;
+  --foreground: #dedcd2;
   --card: #262624;
   --card-foreground: #faf9f5;
   --popover: #30302e;
-  --popover-foreground: #e5e5e2;
-  --primary: #d97757;
+  --popover-foreground: #f2f1ec;
+  --primary: #e07a58;
   --primary-foreground: #ffffff;
   --secondary: #faf9f5;
   --secondary-foreground: #30302e;
   --muted: #1b1b19;
-  --muted-foreground: #b7b5a9;
+  --muted-foreground: #bfbcb0;
   --accent: #1a1915;
   --accent-foreground: #f5f4ee;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #3e3e38;
-  --input: #52514a;
-  --ring: #d97757;
+  --border: #4d4c45;
+  --input: #69685f;
+  --ring: #e07a58;
   --chart-1: #b05730;
   --chart-2: #9c87f5;
   --chart-3: #1a1915;
@@ -146,16 +146,16 @@ body {
 
 /* Warm terracotta-to-stone architectural divider */
 .chrome-rule {
-  height: 1px;
+  height: 1.5px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    var(--border) 22%,
-    var(--primary) 52%,
-    var(--chart-2) 76%,
+    var(--border) 18%,
+    var(--primary) 50%,
+    var(--chart-2) 78%,
     transparent 100%
   );
-  opacity: 0.72;
+  opacity: 0.9;
 }
 
 /* Accessible skip link */

@@ -38,30 +38,30 @@ export function ProjectShowcase({
           className={`lg:col-span-6 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}
         >
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono-tech text-xs font-medium tracking-[0.16em] text-primary">
+            <span className="font-mono-tech text-[13px] font-semibold tracking-[0.14em] text-primary">
               {indexNumber}
             </span>
-            <span className="h-px w-5 bg-border" aria-hidden="true" />
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+            <span className="h-px w-5 bg-input" aria-hidden="true" />
+            <span className="font-mono-tech text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
               {project.statusBadge}
             </span>
           </div>
 
           <div className="mt-5 flex items-center gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-primary/35 bg-primary/10 text-primary">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-primary/50 bg-primary/10 text-primary">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <h3 className="font-display text-2xl font-bold tracking-tight text-card-foreground sm:text-3xl">
                 {project.title}
               </h3>
-              <p className="text-sm font-medium text-muted-foreground">
+              <p className="text-sm font-semibold text-muted-foreground sm:text-base">
                 {project.subtitle}
               </p>
             </div>
           </div>
 
-          <p className="mt-5 max-w-[56ch] text-sm leading-relaxed text-foreground sm:text-base">
+          <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-foreground">
             {project.description}
           </p>
 
@@ -69,7 +69,7 @@ export function ProjectShowcase({
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="border border-border bg-sidebar px-2.5 py-1 font-mono-tech text-[11px] text-secondary-foreground dark:text-foreground"
+                className="border border-input/80 bg-sidebar px-3 py-1 font-mono-tech text-xs font-medium text-secondary-foreground dark:text-foreground"
               >
                 {tag}
               </li>
@@ -80,7 +80,7 @@ export function ProjectShowcase({
             <button
               type="button"
               onClick={() => onInspect(project)}
-              className="inline-flex min-h-[42px] items-center gap-2 border border-border bg-popover px-4 py-2 font-mono-tech text-xs font-medium uppercase tracking-[0.12em] text-card-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-input bg-popover px-4.5 py-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-card-foreground shadow-[0_1px_2px_rgba(20,20,19,0.05)] transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground sm:text-[13px]"
             >
               <span>Inspect Case Study</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

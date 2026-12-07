@@ -18,9 +18,9 @@ export function EducationSection() {
           />
         </div>
 
-        <div className="gsap-reveal grid border-y border-border lg:grid-cols-12">
-          <div className="border-b border-border py-8 lg:col-span-6 lg:border-b-0 lg:border-r lg:pr-10">
-            <div className="flex items-center gap-2.5 font-mono-tech text-xs font-medium uppercase tracking-[0.16em] text-primary">
+        <div className="gsap-reveal grid border border-border bg-popover/50 shadow-[0_1px_2px_rgba(20,20,19,0.04)] lg:grid-cols-12">
+          <div className="border-b border-border p-6 sm:p-8 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-10">
+            <div className="flex items-center gap-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
               <h3>Degrees</h3>
             </div>
@@ -31,23 +31,23 @@ export function EducationSection() {
                 return (
                   <article key={edu.id} className="py-5 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="font-display text-xl font-bold text-card-foreground">
+                      <h4 className="font-display text-xl font-bold text-card-foreground sm:text-[1.35rem]">
                         {edu.degree}
                       </h4>
                       <span
                         className={
                           isInProgress
-                            ? 'border border-primary/45 bg-primary/10 px-2.5 py-0.5 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-primary'
-                            : 'border border-emerald-700/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-emerald-800 dark:border-emerald-500/35 dark:text-emerald-300'
+                            ? 'border border-primary/60 bg-primary/10 px-3 py-0.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-primary'
+                            : 'border border-emerald-700/40 bg-emerald-500/10 px-3 py-0.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:border-emerald-500/45 dark:text-emerald-300'
                         }
                       >
                         {edu.status}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm font-medium text-foreground">
+                    <p className="mt-1.5 text-[15px] font-semibold text-foreground">
                       {edu.institution}
                     </p>
-                    <p className="mt-1 font-mono-tech text-xs text-muted-foreground">
+                    <p className="mt-1 font-mono-tech text-[13px] font-medium text-muted-foreground">
                       {edu.period}
                     </p>
                   </article>
@@ -56,17 +56,17 @@ export function EducationSection() {
             </div>
 
             <div className="mt-8 border-t border-border pt-6">
-              <div className="flex items-center gap-2 font-mono-tech text-xs font-medium uppercase tracking-[0.16em] text-primary">
-                <Languages className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
+                <Languages className="h-4 w-4" aria-hidden="true" />
                 <span>Languages</span>
               </div>
               <dl className="mt-4 grid grid-cols-2 gap-4">
                 {profile.languages.map((lang) => (
-                  <div key={lang.name} className="border border-border bg-sidebar p-3.5">
-                    <dt className="text-sm font-semibold text-card-foreground">
+                  <div key={lang.name} className="border border-input/70 bg-sidebar p-4">
+                    <dt className="text-[15px] font-semibold text-card-foreground">
                       {lang.name}
                     </dt>
-                    <dd className="mt-0.5 text-xs text-muted-foreground">
+                    <dd className="mt-1 text-[13px] font-medium text-muted-foreground">
                       {lang.proficiency}
                     </dd>
                   </div>
@@ -75,9 +75,9 @@ export function EducationSection() {
             </div>
           </div>
 
-          <div className="py-8 lg:col-span-6 lg:pl-10">
+          <div className="p-6 sm:p-8 lg:col-span-6 lg:p-10">
             <div>
-              <div className="flex items-center gap-2.5 font-mono-tech text-xs font-medium uppercase tracking-[0.16em] text-primary">
+              <div className="flex items-center gap-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
                 <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
                 <h3>Research</h3>
               </div>
@@ -86,22 +86,22 @@ export function EducationSection() {
                 {profile.research.map((paper) => (
                   <article
                     key={paper.id}
-                    className="border border-border bg-sidebar p-5"
+                    className="border border-input/70 bg-sidebar p-5"
                   >
-                    <p className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-primary">
+                    <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                       {paper.year} · {paper.status}
                     </p>
-                    <h4 className="mt-2 font-display text-lg font-bold leading-snug text-card-foreground">
+                    <h4 className="mt-2 font-display text-lg font-bold leading-snug text-card-foreground sm:text-xl">
                       {paper.title}
                     </h4>
-                    <p className="mt-2 text-xs text-muted-foreground">{paper.details}</p>
+                    <p className="mt-2 text-sm font-medium text-foreground">{paper.details}</p>
                   </article>
                 ))}
               </div>
             </div>
 
             <div className="mt-8 border-t border-border pt-6">
-              <div className="flex items-center gap-2.5 font-mono-tech text-xs font-medium uppercase tracking-[0.16em] text-primary">
+              <div className="flex items-center gap-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
                 <Award className="h-4 w-4" aria-hidden="true" />
                 <h3>Selected Training &amp; Certifications</h3>
               </div>
@@ -109,10 +109,10 @@ export function EducationSection() {
               <ul className="mt-4 divide-y divide-border">
                 {profile.training.map((item) => (
                   <li key={item.id} className="py-3.5 first:pt-0 last:pb-0">
-                    <p className="text-sm font-semibold text-card-foreground">
+                    <p className="text-[15px] font-semibold text-card-foreground">
                       {item.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
+                    <p className="mt-0.5 text-sm text-muted-foreground">
                       {item.provider}
                     </p>
                   </li>

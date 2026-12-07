@@ -15,12 +15,12 @@ export function AboutSection() {
           </div>
 
           <div className="lg:col-span-8">
-            <p className="gsap-reveal max-w-[58ch] text-lg font-medium leading-relaxed text-card-foreground sm:text-xl lg:text-[1.35rem] lg:leading-[1.6]">
+            <p className="gsap-reveal max-w-[58ch] text-lg font-medium leading-relaxed text-card-foreground sm:text-xl lg:text-[1.4rem] lg:leading-[1.6]">
               {profile.about.summary}
             </p>
 
             {/* Engineering Focus Hairline Strip */}
-            <div className="gsap-reveal mt-10 grid border-y border-border bg-sidebar sm:grid-cols-3">
+            <div className="gsap-reveal mt-10 grid border border-border bg-sidebar shadow-[0_1px_2px_rgba(20,20,19,0.04)] sm:grid-cols-3">
               {profile.about.engineeringFocus.map((focus, idx) => (
                 <div
                   key={focus}
@@ -28,10 +28,10 @@ export function AboutSection() {
                     idx < 2 ? 'sm:border-r sm:border-border' : ''
                   } ${idx > 0 ? 'border-t border-border sm:border-t-0' : ''}`}
                 >
-                  <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-primary">
+                  <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.16em] text-primary">
                     Focus 0{idx + 1}
                   </p>
-                  <p className="mt-2 text-sm font-semibold text-card-foreground">
+                  <p className="mt-2 text-base font-semibold text-card-foreground">
                     {focus}
                   </p>
                 </div>
@@ -42,14 +42,14 @@ export function AboutSection() {
             <div className="gsap-reveal mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {profile.technicalFocus.map((category) => (
                 <div key={category.id}>
-                  <h3 className="border-b border-border pb-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-primary">
+                  <h3 className="border-b border-input pb-2.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-primary sm:text-[13px]">
                     {category.label}
                   </h3>
-                  <ul className="mt-3.5 space-y-2">
+                  <ul className="mt-3.5 space-y-2.5">
                     {category.items.map((skill) => (
                       <li
                         key={skill}
-                        className="text-sm font-medium text-foreground"
+                        className="text-[15px] font-medium text-foreground"
                       >
                         {skill}
                       </li>

@@ -49,15 +49,15 @@ export function ProjectsSection() {
 
         <div className="gsap-reveal mt-16 border-t border-border pt-12">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-mono-tech text-xs font-medium uppercase tracking-[0.18em] text-primary">
+            <h3 className="font-mono-tech text-[13px] font-semibold uppercase tracking-[0.16em] text-primary">
               Additional Applied Projects
             </h3>
-            <span className="font-mono-tech text-[11px] text-muted-foreground">
+            <span className="font-mono-tech text-xs font-medium text-muted-foreground">
               Thesis · Workflow Automation · Operational Analytics
             </span>
           </div>
 
-          <div className="grid divide-y divide-border border-y border-border bg-sidebar/60 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <div className="grid divide-y divide-border border border-border bg-sidebar/70 shadow-[0_1px_2px_rgba(20,20,19,0.04)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {additional.map((project) => {
               const Icon = ADDITIONAL_ICON_MAP[project.icon] ?? Brain;
               return (
@@ -68,14 +68,14 @@ export function ProjectsSection() {
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                      <span className="font-mono-tech text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
                         {project.statusBadge}
                       </span>
                     </div>
                     <h4 className="font-display mt-4 text-xl font-bold text-card-foreground">
                       {project.title}
                     </h4>
-                    <p className="mt-2.5 text-sm leading-relaxed text-foreground">
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-foreground">
                       {project.description}
                     </p>
                   </div>
@@ -84,7 +84,7 @@ export function ProjectsSection() {
                     {project.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="border border-border bg-background px-2 py-0.5 font-mono-tech text-[10px] text-muted-foreground"
+                        className="border border-input/70 bg-background px-2.5 py-0.5 font-mono-tech text-xs font-medium text-foreground"
                       >
                         {tag}
                       </li>

@@ -3,7 +3,7 @@ import profile from '../../data/profile.json';
 export function Footer() {
   return (
     <footer className="border-t border-border bg-sidebar py-8">
-      <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-5 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-muted-foreground sm:flex-row sm:items-center sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-5 font-mono-tech text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground sm:flex-row sm:items-center sm:px-8 lg:px-12">
         <p>
           &copy; {new Date().getFullYear()} Amir Hossein{' '}
           <span className="font-semibold text-primary">Enayati</span> · The AI-Native Builder

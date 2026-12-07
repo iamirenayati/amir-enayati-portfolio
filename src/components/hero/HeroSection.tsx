@@ -11,7 +11,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-between overflow-x-clip border-b border-border py-10 sm:py-14 lg:py-16"
+      className="relative flex min-h-[calc(100dvh-4rem)] flex-col justify-between overflow-x-clip border-b border-border py-8 sm:py-12 lg:py-12"
     >
       {/* Subtle warm gallery ambient wash */}
       <div
@@ -26,19 +26,19 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
       <div className="relative mx-auto grid w-full max-w-[1360px] flex-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
         {/* Left editorial thesis — always z-10, never obstructed by 3D */}
         <div className="relative z-10 min-w-0 lg:col-span-7">
-          <div className="hero-stagger flex flex-col gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-            <span className="inline-flex items-center gap-2 font-medium text-card-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
+          <div className="hero-stagger flex flex-col gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:text-[13px]">
+            <span className="inline-flex items-center gap-2 text-card-foreground">
+              <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
               The AI-Native Builder
             </span>
             <span className="hidden text-input sm:inline" aria-hidden="true">/</span>
-            <span>{profile.identity.location}</span>
+            <span className="text-foreground">{profile.identity.location}</span>
           </div>
 
           <h1
             id="hero-heading"
             tabIndex={-1}
-            className="hero-stagger font-display mt-5 text-[2.7rem] font-extrabold uppercase leading-[0.94] tracking-[-0.04em] text-card-foreground sm:text-[4rem] lg:text-[4.65rem] xl:text-[5.25rem]"
+            className="hero-stagger font-display mt-4 text-[2.7rem] font-extrabold uppercase leading-[0.94] tracking-[-0.04em] text-card-foreground sm:text-[4rem] lg:text-[4.65rem] xl:text-[5.2rem]"
           >
             {profile.identity.firstName}
             <span className="block text-primary">
@@ -46,18 +46,18 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
             </span>
           </h1>
 
-          <p className="hero-stagger mt-5 text-base font-semibold tracking-tight text-card-foreground sm:text-xl">
+          <p className="hero-stagger mt-4 text-lg font-semibold tracking-tight text-card-foreground sm:text-2xl">
             {profile.identity.headline}
           </p>
 
-          <p className="hero-stagger mt-3 max-w-[52ch] text-sm leading-relaxed text-foreground sm:text-base">
+          <p className="hero-stagger mt-3 max-w-[52ch] text-base leading-relaxed text-foreground sm:text-lg">
             &ldquo;{profile.identity.heroStatement}&rdquo;
           </p>
 
           <div className="hero-stagger mt-7 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex min-h-[46px] items-center gap-2.5 bg-card-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[46px] items-center gap-2.5 bg-card-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-90 sm:text-[15px]"
             >
               <span>Explore Projects</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -65,7 +65,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
 
             <a
               href="#ask-ai"
-              className="inline-flex min-h-[46px] items-center gap-2 bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[46px] items-center gap-2 bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:text-[15px]"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               <span>Ask Amir AI</span>
@@ -74,7 +74,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
             <a
               href={profile.identity.resumeUrl}
               download={profile.identity.resumeFileName}
-              className="inline-flex min-h-[46px] items-center gap-2 border border-border bg-popover px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:border-primary hover:text-primary"
+              className="inline-flex min-h-[46px] items-center gap-2 border border-input bg-popover px-5 py-2.5 text-sm font-semibold text-card-foreground transition-colors hover:border-primary hover:text-primary sm:text-[15px]"
             >
               <Download className="h-4 w-4 text-primary" aria-hidden="true" />
               <span>Download CV</span>
@@ -87,7 +87,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Amir Hossein Enayati on GitHub"
-              className="inline-flex min-h-[38px] items-center gap-2 font-mono-tech text-xs text-foreground transition-colors hover:text-primary"
+              className="inline-flex min-h-[38px] items-center gap-2 font-mono-tech text-sm font-medium text-foreground transition-colors hover:text-primary"
             >
               <Github className="h-4 w-4 text-primary" aria-hidden="true" />
               <span>github.com/iamirenayati</span>
@@ -98,7 +98,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Amir Hossein Enayati on LinkedIn"
-              className="inline-flex min-h-[38px] items-center gap-2 font-mono-tech text-xs text-foreground transition-colors hover:text-primary"
+              className="inline-flex min-h-[38px] items-center gap-2 font-mono-tech text-sm font-medium text-foreground transition-colors hover:text-primary"
             >
               <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
               <span>linkedin.com/in/amir-hossein-enayati</span>
@@ -113,11 +113,11 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
       </div>
 
       {/* Bottom recruiter telemetry strip (<20s scannability) */}
-      <div className="relative mx-auto mt-10 w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <div className="relative mx-auto mt-8 w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="chrome-rule mb-5" aria-hidden="true" />
-        <dl className="grid gap-4 text-xs sm:grid-cols-3 sm:gap-6">
+        <dl className="grid gap-4 text-sm sm:grid-cols-3 sm:gap-6">
           <div className="sm:border-r sm:border-border sm:pr-6">
-            <dt className="font-mono-tech uppercase tracking-[0.16em] text-muted-foreground">
+            <dt className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Current Practice
             </dt>
             <dd className="mt-1 font-medium text-card-foreground">
@@ -125,7 +125,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
             </dd>
           </div>
           <div className="sm:border-r sm:border-border sm:pr-6">
-            <dt className="font-mono-tech uppercase tracking-[0.16em] text-muted-foreground">
+            <dt className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Graduate Track
             </dt>
             <dd className="mt-1 font-medium text-card-foreground">
@@ -133,7 +133,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
             </dd>
           </div>
           <div>
-            <dt className="font-mono-tech uppercase tracking-[0.16em] text-muted-foreground">
+            <dt className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Engineering Core
             </dt>
             <dd className="mt-1 font-medium text-card-foreground">

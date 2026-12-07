@@ -101,15 +101,15 @@ function FormattedChatContent({ content }: { content: string }) {
       {blocks.map((block, idx) => {
         if (block.type === 'table') {
           return (
-            <div key={idx} className="my-2 max-w-full overflow-x-auto border border-border bg-popover">
-              <table className="w-full min-w-[420px] border-collapse text-xs">
+            <div key={idx} className="my-2 max-w-full overflow-x-auto border border-input/80 bg-popover">
+              <table className="w-full min-w-[420px] border-collapse text-[13px]">
                 <thead className="bg-muted text-card-foreground">
                   <tr>
                     {block.headers.map((h, hIdx) => (
                       <th
                         key={hIdx}
                         scope="col"
-                        className="border-b border-border px-3 py-2 font-semibold"
+                        className="border-b border-border px-3.5 py-2.5 font-semibold"
                       >
                         {renderInlineFormatting(h)}
                       </th>
@@ -120,7 +120,7 @@ function FormattedChatContent({ content }: { content: string }) {
                   {block.rows.map((row, rIdx) => (
                     <tr key={rIdx}>
                       {row.map((cell, cIdx) => (
-                        <td key={cIdx} className="px-3 py-2 align-top text-foreground">
+                        <td key={cIdx} className="px-3.5 py-2.5 align-top text-foreground">
                           {renderInlineFormatting(cell)}
                         </td>
                       ))}
@@ -390,7 +390,7 @@ export function AskAmirAI() {
             />
 
             <div className="border-t border-border pt-5">
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Suggested Questions
               </p>
               <div className="mt-3 flex flex-col gap-2">
@@ -400,12 +400,12 @@ export function AskAmirAI() {
                     type="button"
                     disabled={isStreaming}
                     onClick={() => void sendQuestion(question)}
-                    className="group flex min-h-[38px] items-center justify-between border border-border bg-popover px-3.5 py-2 text-left text-xs font-medium text-card-foreground transition-colors hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="group flex min-h-[42px] items-center justify-between gap-3 border border-border bg-popover px-4 py-2.5 text-left text-sm font-medium text-card-foreground transition-colors hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <span>{question}</span>
                     <span
                       aria-hidden="true"
-                      className="font-mono-tech text-[10px] text-muted-foreground transition-colors group-hover:text-primary"
+                      className="font-mono-tech text-[11px] font-semibold text-muted-foreground transition-colors group-hover:text-primary"
                     >
                       ASK
                     </span>
@@ -416,17 +416,17 @@ export function AskAmirAI() {
           </div>
 
           <div className="gsap-reveal min-w-0 lg:col-span-8">
-            <div className="min-w-0 border border-border bg-popover shadow-sm">
+            <div className="min-w-0 border border-input bg-popover shadow-[0_1px_3px_rgba(20,20,19,0.06)]">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-sidebar px-5 py-3.5">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center border border-primary/40 bg-primary/10 text-primary">
+                  <span className="flex h-9 w-9 items-center justify-center border border-primary/50 bg-primary/10 text-primary">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-display text-sm font-bold text-card-foreground">
+                    <p className="font-display text-[15px] font-bold text-card-foreground">
                       Ask Amir AI
                     </p>
-                    <p className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                    <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
                       Grounded in verified resume · English &amp; فارسی
                     </p>
                   </div>
@@ -435,9 +435,9 @@ export function AskAmirAI() {
                 <button
                   type="button"
                   onClick={resetChat}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 border border-border bg-popover px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-card-foreground transition-colors hover:border-primary hover:text-primary"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 border border-input bg-popover px-3.5 py-1.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-card-foreground transition-colors hover:border-primary hover:text-primary"
                 >
-                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Reset</span>
                 </button>
               </div>
@@ -470,7 +470,7 @@ export function AskAmirAI() {
                       <div
                         dir={isPersian ? 'rtl' : 'ltr'}
                         lang={isPersian ? 'fa' : 'en'}
-                        className={`min-w-0 max-w-full overflow-hidden px-4 py-3 text-sm leading-relaxed sm:max-w-[84%] ${
+                        className={`min-w-0 max-w-full overflow-hidden px-4 py-3 text-[15px] leading-relaxed sm:max-w-[84%] ${
                           isPersian ? 'font-persian text-right' : 'text-left'
                         } ${
                           isUser
@@ -520,11 +520,11 @@ export function AskAmirAI() {
               >
                 <label
                   htmlFor={inputId}
-                  className="block font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-card-foreground"
+                  className="block font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-card-foreground sm:text-[13px]"
                 >
                   Ask a question (English or فارسی)
                 </label>
-                <p id={hintId} className="mt-1 mb-3 text-xs text-muted-foreground">
+                <p id={hintId} className="mt-1 mb-3 text-[13px] text-muted-foreground">
                   Press Enter to send, Shift+Enter for newline. Grounded strictly in Amir&apos;s verified resume.
                 </p>
 
@@ -539,17 +539,17 @@ export function AskAmirAI() {
                     aria-describedby={hintId}
                     dir={isPrimaryPersian(input) ? 'rtl' : 'ltr'}
                     placeholder="e.g. How does Amir use RAG and MCP? / درباره پروژه‌های امیر بپرسید..."
-                    className="w-full resize-none border border-input bg-popover px-3.5 py-2.5 text-sm text-card-foreground placeholder:text-muted-foreground focus:border-primary"
+                    className="w-full resize-none border border-input bg-popover px-3.5 py-2.5 text-[15px] text-card-foreground placeholder:text-muted-foreground focus:border-primary"
                   />
 
                   <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
-                    <span className="font-mono-tech text-[11px] text-muted-foreground">
+                    <span className="font-mono-tech text-xs font-medium text-muted-foreground">
                       {remaining} left
                     </span>
                     <button
                       type="submit"
                       disabled={isStreaming || !input.trim()}
-                      className="inline-flex min-h-[42px] min-w-[112px] items-center justify-center gap-2 bg-primary px-4 py-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-[44px] min-w-[116px] items-center justify-center gap-2 bg-primary px-4 py-2 font-mono-tech text-[13px] font-semibold uppercase tracking-wider text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isStreaming ? (
                         <>
