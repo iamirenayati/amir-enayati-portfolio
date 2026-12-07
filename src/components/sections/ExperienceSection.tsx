@@ -19,7 +19,6 @@ function LedgerGroup({
       </h3>
       <ol className="divide-y divide-border border-y border-border">
         {items.map((item) => {
-          const isWideLogo = item.logoUrl?.includes('pardis');
           return (
             <li
               key={item.id}
@@ -29,7 +28,7 @@ function LedgerGroup({
                 <OrgLogo
                   src={item.logoUrl}
                   alt={item.logoAlt ?? `${item.organization} logo`}
-                  size={isWideLogo ? 'wide' : 'md'}
+                  size="md"
                 />
                 <div className="min-w-0">
                   <time className="font-mono-tech text-[13px] font-semibold text-primary">
