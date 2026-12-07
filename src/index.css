@@ -2,19 +2,24 @@
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #0b0b10;
-  --bg-surface: #12121a;
-  --bg-surface-elevated: #171722;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --bg-obsidian: #050508;
+  --bg-stage: #0b0b11;
+  --bg-plate: #101018;
+  --chrome-primary: #f3f3f7;
+  --chrome-secondary: #a4a4b3;
+  --chrome-muted: #606072;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-chrome: rgba(255, 255, 255, 0.24);
   --accent-violet: #8b5cf6;
-  --accent-violet-soft: rgba(139, 92, 246, 0.14);
+  --accent-violet-soft: rgba(139, 92, 246, 0.16);
 }
 
-html {
-  background-color: var(--bg-canvas);
-  color: #f4f4f5;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--chrome-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -23,23 +28,56 @@ html {
   }
 }
 
+.font-display {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+}
+
 .font-mono-tech {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .font-persian {
-  font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+  font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, sans-serif;
   line-height: 1.85;
 }
 
-/* Accessible skip link following Modern Web Guidance */
+/* Subtle studio film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.032;
+}
+
+/* Specular liquid-chrome horizontal divider */
+.chrome-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(243, 243, 247, 0.28) 38%,
+    rgba(139, 92, 246, 0.45) 68%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+/* Architectural exhibition plate */
+.exhibition-plate {
+  background-color: rgba(11, 11, 17, 0.78);
+  border: 1px solid var(--hairline);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.exhibition-plate:hover {
+  border-color: var(--hairline-chrome);
+  background-color: rgba(16, 16, 24, 0.92);
+}
+
+/* Accessible skip link */
 .skip-link {
   position: fixed;
   top: -100%;
   left: 1rem;
   z-index: 100;
   padding: 0.625rem 1rem;
-  border-radius: 0.5rem;
   background-color: #8b5cf6;
   color: #ffffff;
   font-size: 0.875rem;
@@ -57,40 +95,26 @@ html {
   outline-offset: 3px;
 }
 
-/* Restrained architectural surface & grid backdrop */
-.surface-card {
-  background-color: rgba(18, 18, 26, 0.72);
-  border: 1px solid var(--border-subtle);
-  transition: border-color 180ms ease, background-color 180ms ease;
+/* Native case-study dialog styling & backdrop */
+dialog.case-study-dialog::backdrop {
+  background: rgba(5, 5, 8, 0.82);
+  backdrop-filter: blur(8px);
 }
 
-.surface-card:hover {
-  border-color: rgba(139, 92, 246, 0.34);
-  background-color: rgba(22, 22, 32, 0.88);
-}
-
-.hairline-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* Subtle scrollbar styling */
+/* Subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0b10;
+  background: #050508;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
-  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.5);
+  background: rgba(139, 92, 246, 0.6);
 }

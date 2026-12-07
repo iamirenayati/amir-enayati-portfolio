@@ -129,7 +129,23 @@
       "statusBadge": "Open-Source-Based · Portfolio Prototype",
       "icon": "headset",
       "description": "Customer support prototype for policy-grounded RAG, order lookup and a unified web, Telegram and Instagram inbox with human handoff and simulated channel flows.",
-      "tags": ["Agentic RAG", "Tool Calling", "Human-in-the-loop"]
+      "tags": ["Agentic RAG", "Tool Calling", "Human-in-the-loop"],
+      "caseStudy": {
+        "overview": "Designed as an open-source-based portfolio prototype for Persian-first customer support, unifying simulated web, Telegram, and Instagram message flows into a single operator-assisted queue.",
+        "architectureSteps": [
+          "Omnichannel Message Intake (Web, Telegram, Instagram simulated flows)",
+          "Policy-Grounded Agentic RAG Retrieval",
+          "Structured Tool Calling for Order Lookup",
+          "Confidence Gate & Human-in-the-Loop Escalation"
+        ],
+        "technicalHighlights": [
+          "Persian-first conversational framing and response grounding",
+          "Policy retrieval separated from transactional order-lookup tool calls",
+          "Explicit human handoff path for ambiguous or sensitive support cases"
+        ],
+        "implementationStatus": "Open-source-based portfolio prototype using simulated channel flows. Not deployed as a live commercial support system.",
+        "diagramType": "omnichannel"
+      }
     },
     {
       "id": "datapilot-ai",
@@ -139,7 +155,23 @@
       "statusBadge": "Open-Source-Based · Portfolio Prototype",
       "icon": "database",
       "description": "Natural-language analytics prototype for schema-aware Text-to-SQL, read-only query validation, interactive charts and synthetic retail and logistics data.",
-      "tags": ["Text-to-SQL", "SQL Safety", "BI", "Evaluation"]
+      "tags": ["Text-to-SQL", "SQL Safety", "BI", "Evaluation"],
+      "caseStudy": {
+        "overview": "An open-source-based agentic BI prototype enabling natural-language exploration over synthetic retail and logistics tables with explicit read-only SQL safety checks.",
+        "architectureSteps": [
+          "Natural-Language Analytical Question",
+          "Schema-Aware SQL Synthesis",
+          "Read-Only Query Validation Guardrail",
+          "Execution on Synthetic Retail/Logistics Data & Interactive Chart Output"
+        ],
+        "technicalHighlights": [
+          "Schema-grounded Text-to-SQL generation to reduce hallucinated columns",
+          "Strict read-only validation step before executing generated queries",
+          "Structured evaluation mindset paired with interactive visual summaries"
+        ],
+        "implementationStatus": "Open-source-based portfolio prototype evaluated on synthetic retail and logistics datasets.",
+        "diagramType": "text-to-sql"
+      }
     },
     {
       "id": "dasta",
@@ -149,7 +181,23 @@
       "statusBadge": "Local AI · Desktop Prototype",
       "icon": "mic",
       "description": "A desktop prototype for local meeting transcription, summarization and MCP-based calendar and reminder integrations.",
-      "tags": ["Local transcription", "Summarization", "MCP"]
+      "tags": ["Local transcription", "Summarization", "MCP"],
+      "caseStudy": {
+        "overview": "A privacy-first local AI desktop prototype built to transcribe and summarize meetings on-device while exposing structured calendar and reminder actions via Model Context Protocol (MCP).",
+        "architectureSteps": [
+          "Local Meeting Audio Capture & On-Device Transcription",
+          "Local LLM Summarization & Action-Item Extraction",
+          "Model Context Protocol (MCP) Tool Boundary",
+          "Calendar & Reminder Integration Workflow"
+        ],
+        "technicalHighlights": [
+          "Privacy-preserving local transcription and summarization architecture",
+          "Standardized MCP tool boundary separating AI summaries from calendar/reminder actions",
+          "Human-reviewed action extraction workflow"
+        ],
+        "implementationStatus": "Local AI desktop prototype. Built for privacy-first workflow exploration and evaluation.",
+        "diagramType": "local-mcp"
+      }
     },
     {
       "id": "brain-tumor-decision-support",

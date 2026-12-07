@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { MotionConfig } from 'motion/react';
 import { AskAmirAI } from './components/chat/AskAmirAI';
 import { HeroSection } from './components/hero/HeroSection';
@@ -9,18 +10,34 @@ import { EducationSection } from './components/sections/EducationSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { PrototypesSection } from './components/sections/PrototypesSection';
+import type { ScrollCoreProxy } from './components/webgl/IntelligenceCoreCanvas';
+import { useScrollChoreography } from './hooks/useScrollChoreography';
 
 export default function App() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const scrollProxyRef = useRef<ScrollCoreProxy>({ progress: 0 });
+
+  useScrollChoreography(rootRef, scrollProxyRef);
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0B0B10] text-zinc-100">
+      <div
+        ref={rootRef}
+        className="relative min-h-screen overflow-x-clip bg-[#050508] text-[#F3F3F7]"
+      >
+        {/* Subtle atmospheric film grain */}
+        <div
+          aria-hidden="true"
+          className="film-grain pointer-events-none fixed inset-0 z-40"
+        />
+
         <Navbar />
-        <main id="main-content">
-          <HeroSection />
+        <main id="main-content" className="relative z-10">
+          <HeroSection scrollProxyRef={scrollProxyRef} />
           <AboutSection />
-          <ExperienceSection />
           <ProjectsSection />
           <PrototypesSection />
+          <ExperienceSection />
           <EducationSection />
           <AskAmirAI />
           <ContactSection />

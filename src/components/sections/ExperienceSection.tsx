@@ -1,58 +1,57 @@
 import profile from '../../data/profile.json';
 import type { ExperienceItem } from '../../types/portfolio';
-import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
 const experienceList = profile.experience as ExperienceItem[];
 
-function TimelineGroup({
-  label,
+function LedgerGroup({
+  heading,
   items,
 }: {
-  label: string;
+  heading: string;
   items: ExperienceItem[];
 }) {
   return (
     <div>
-      <h3 className="mb-6 font-mono-tech text-xs uppercase tracking-[0.16em] text-zinc-400">
-        {label}
+      <h3 className="mb-4 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8B5CF6]">
+        {heading}
       </h3>
-      <ol className="relative space-y-6 border-l border-white/[0.09] pl-6 sm:pl-8">
+      <ol className="divide-y divide-white/[0.09] border-y border-white/[0.1]">
         {items.map((item) => (
-          <li key={item.id} className="relative">
-            <span
-              aria-hidden="true"
-              className="absolute -left-[29px] top-6 h-2.5 w-2.5 rounded-full border border-[#8B5CF6] bg-[#0B0B10] sm:-left-[37px]"
-            />
-            <article className="surface-card rounded-2xl p-5 sm:p-6">
-              <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
-                <div>
-                  <h4 className="text-base font-semibold text-white sm:text-lg">
-                    {item.role}
-                  </h4>
-                  <p className="text-sm text-zinc-400">
-                    {item.organization}
-                    {item.location && !item.organization.includes(item.location)
-                      ? ` · ${item.location}`
-                      : ''}
-                  </p>
-                </div>
-                <time className="font-mono-tech text-xs text-[#8B5CF6] shrink-0">
-                  {item.period}
-                </time>
-              </div>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-300">
+          <li
+            key={item.id}
+            className="gsap-reveal grid gap-4 py-6 transition-colors hover:bg-[#0B0B11]/70 sm:grid-cols-12 sm:gap-6 sm:px-3"
+          >
+            <div className="sm:col-span-4">
+              <time className="font-mono-tech text-xs text-[#8B5CF6]">
+                {item.period}
+              </time>
+              <p className="mt-1.5 text-sm font-medium text-zinc-300">
+                {item.organization}
+              </p>
+              {item.location && !item.organization.includes(item.location) ? (
+                <p className="font-mono-tech text-[11px] text-zinc-500">
+                  {item.location}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="sm:col-span-8">
+              <h4 className="font-display text-xl font-bold text-[#F3F3F7]">
+                {item.role}
+              </h4>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#A4A4B3]">
                 {item.highlights.map((bullet) => (
                   <li key={bullet} className="flex items-start gap-2.5">
                     <span
-                      className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500"
+                      className="mt-2 h-1 w-1 shrink-0 bg-[#8B5CF6]"
                       aria-hidden="true"
                     />
                     <span>{bullet}</span>
                   </li>
                 ))}
               </ul>
-            </article>
+            </div>
           </li>
         ))}
       </ol>
@@ -67,27 +66,28 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-b border-white/[0.06] py-16 sm:py-20"
+      className="border-b border-white/[0.08] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <SectionHeader
-            eyebrow="02 · Experience"
-            title="Industry automation, operations &amp; research"
-            subtitle="Chronological track record across applied AI prototyping, process automation, data analytics, and university research."
-          />
-        </Reveal>
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="gsap-reveal lg:col-span-4">
+            <div className="lg:sticky lg:top-24">
+              <SectionHeader
+                index="04 / 07"
+                eyebrow="Experience Ledger"
+                title="Automation, operations &amp; applied AI"
+                subtitle="Chronological track record across Pardis Technology Park, NetBina, Miare, and Iran University of Science &amp; Technology."
+              />
+            </div>
+          </div>
 
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7" delay={0.05}>
-            <TimelineGroup label="Professional Experience" items={professional} />
-          </Reveal>
-          <Reveal className="lg:col-span-5" delay={0.1}>
-            <TimelineGroup
-              label="Earlier Experience · IUST"
+          <div className="space-y-14 lg:col-span-8">
+            <LedgerGroup heading="Professional Experience" items={professional} />
+            <LedgerGroup
+              heading="Earlier Experience · Iran University of Science &amp; Technology"
               items={earlier}
             />
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

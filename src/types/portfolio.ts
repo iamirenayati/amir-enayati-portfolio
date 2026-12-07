@@ -11,9 +11,20 @@ export type ProjectIconKey =
   | 'heart-pulse'
   | 'book-open';
 
+export type ArchitectureDiagramType = 'omnichannel' | 'text-to-sql' | 'local-mcp';
+
+export interface ProjectScreenshot {
+  url: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface ProjectMedia {
   imageUrl?: string;
+  screenshots?: ProjectScreenshot[];
   videoUrl?: string;
+  videoDemoUrl?: string;
+  architectureDiagramUrl?: string;
   alt?: string;
   caption?: string;
 }
@@ -22,6 +33,14 @@ export interface ProjectLinks {
   githubUrl?: string;
   liveDemoUrl?: string;
   caseStudySlug?: string;
+}
+
+export interface ProjectCaseStudy {
+  overview: string;
+  architectureSteps: string[];
+  technicalHighlights: string[];
+  implementationStatus: string;
+  diagramType: ArchitectureDiagramType;
 }
 
 export interface ProjectItem {
@@ -36,6 +55,7 @@ export interface ProjectItem {
   tags: string[];
   media?: ProjectMedia;
   links?: ProjectLinks;
+  caseStudy?: ProjectCaseStudy;
 }
 
 export interface ExperienceItem {
