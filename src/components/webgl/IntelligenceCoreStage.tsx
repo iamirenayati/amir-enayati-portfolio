@@ -144,7 +144,7 @@ export function IntelligenceCoreStage({
         )}
       </div>
 
-      <figcaption className="mt-3 flex items-center justify-between border-t border-border pt-2.5 font-mono-tech text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border pt-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.09em] text-muted-foreground sm:text-xs">
         <span>The Intelligence Core</span>
         <span className="text-card-foreground">Research · Reasoning · Creation</span>
       </figcaption>
