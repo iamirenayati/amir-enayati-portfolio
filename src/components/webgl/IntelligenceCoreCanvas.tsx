@@ -11,53 +11,68 @@ interface IntelligenceCoreCanvasProps {
 }
 
 /**
- * Generates a studio softbox reflection environment texture using PMREMGenerator
- * so obsidian-chrome and brushed metallic surfaces gleam cleanly without external HDRIs.
+ * Generates a studio softbox reflection environment texture using PMREMGenerator.
+ * Adapts cleanly between bright sunlit warm alabaster gallery (light) and warm obsidian (dark).
  */
-function createStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+function createStudioEnvironment(
+  renderer: THREE.WebGLRenderer,
+  isDark: boolean
+): THREE.Texture {
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
 
   const studioScene = new THREE.Scene();
-  studioScene.background = new THREE.Color('#050508');
+  studioScene.background = new THREE.Color(isDark ? '#262624' : '#f5f4ee');
 
   const boxGeo = new THREE.PlaneGeometry(1, 1);
 
   const keyLightPanel = new THREE.Mesh(
     boxGeo,
-    new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff').multiplyScalar(2.4), side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color(isDark ? '#fff8f0' : '#ffffff').multiplyScalar(isDark ? 2.2 : 2.6),
+      side: THREE.DoubleSide,
+    })
   );
   keyLightPanel.position.set(5, 6, 4);
-  keyLightPanel.scale.set(6, 4, 1);
+  keyLightPanel.scale.set(6.5, 4.5, 1);
   keyLightPanel.lookAt(0, 0, 0);
   studioScene.add(keyLightPanel);
 
   const fillPanel = new THREE.Mesh(
     boxGeo,
-    new THREE.MeshBasicMaterial({ color: new THREE.Color('#dbeafe').multiplyScalar(1.3), side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color(isDark ? '#e9e6dc' : '#fff7ed').multiplyScalar(1.5),
+      side: THREE.DoubleSide,
+    })
   );
   fillPanel.position.set(-6, 2, 5);
-  fillPanel.scale.set(5, 3, 1);
+  fillPanel.scale.set(5.5, 3.5, 1);
   fillPanel.lookAt(0, 0, 0);
   studioScene.add(fillPanel);
 
-  const violetRimStrip = new THREE.Mesh(
+  const terracottaRimStrip = new THREE.Mesh(
     boxGeo,
-    new THREE.MeshBasicMaterial({ color: new THREE.Color('#8B5CF6').multiplyScalar(3.2), side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color(isDark ? '#d97757' : '#c96442').multiplyScalar(isDark ? 2.8 : 2.5),
+      side: THREE.DoubleSide,
+    })
   );
-  violetRimStrip.position.set(-4, -3, -5);
-  violetRimStrip.scale.set(7, 2.2, 1);
-  violetRimStrip.lookAt(0, 0, 0);
-  studioScene.add(violetRimStrip);
+  terracottaRimStrip.position.set(-4, -3, -5);
+  terracottaRimStrip.scale.set(7.5, 2.5, 1);
+  terracottaRimStrip.lookAt(0, 0, 0);
+  studioScene.add(terracottaRimStrip);
 
-  const rimTopStrip = new THREE.Mesh(
+  const irisBounceStrip = new THREE.Mesh(
     boxGeo,
-    new THREE.MeshBasicMaterial({ color: new THREE.Color('#e9d5ff').multiplyScalar(1.8), side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color('#9c87f5').multiplyScalar(isDark ? 1.8 : 1.4),
+      side: THREE.DoubleSide,
+    })
   );
-  rimTopStrip.position.set(3, -5, -4);
-  rimTopStrip.scale.set(4, 1.5, 1);
-  rimTopStrip.lookAt(0, 0, 0);
-  studioScene.add(rimTopStrip);
+  irisBounceStrip.position.set(3.5, -5, -4);
+  irisBounceStrip.scale.set(4.5, 1.8, 1);
+  irisBounceStrip.lookAt(0, 0, 0);
+  studioScene.add(irisBounceStrip);
 
   const envRT = pmrem.fromScene(studioScene, 0.04);
 
@@ -73,7 +88,7 @@ function createStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
 }
 
 /**
- * "The Intelligence Core" — Original procedural Three.js sculpture representing
+ * "The Intelligence Core" — Procedural Three.js sculpture representing
  * the convergence of Research, Reasoning, and Creation.
  */
 export default function IntelligenceCoreCanvas({
@@ -101,83 +116,95 @@ export default function IntelligenceCoreCanvas({
     const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     renderer.setPixelRatio(dpr);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
     container.appendChild(renderer.domElement);
 
+    const initialDark = document.documentElement.classList.contains('dark');
     const scene = new THREE.Scene();
-    const envTexture = createStudioEnvironment(renderer);
+    let envTexture = createStudioEnvironment(renderer, initialDark);
     scene.environment = envTexture;
 
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
     camera.position.set(0, 0, 7.35);
 
-    // Subtle physical lighting augmenting PMREM studio reflections
-    const ambient = new THREE.AmbientLight('#c4b5fd', 0.25);
+    const ambient = new THREE.AmbientLight('#faf9f5', initialDark ? 0.35 : 0.7);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight('#ffffff', 1.8);
+    const keyLight = new THREE.DirectionalLight('#fffaf2', 1.8);
     keyLight.position.set(4, 5, 5);
     scene.add(keyLight);
 
-    const violetRim = new THREE.PointLight('#8B5CF6', 8, 12);
-    violetRim.position.set(-2.8, -1.6, 2.2);
-    scene.add(violetRim);
+    const terracottaRim = new THREE.PointLight('#c96442', 7, 12);
+    terracottaRim.position.set(-2.8, -1.6, 2.2);
+    scene.add(terracottaRim);
 
-    const coolHighlight = new THREE.PointLight('#e2e8f0', 4, 12);
-    coolHighlight.position.set(2.6, 2.2, 2.5);
-    scene.add(coolHighlight);
+    const irisHighlight = new THREE.PointLight('#9c87f5', 3.5, 12);
+    irisHighlight.position.set(2.8, 2.4, 2.6);
+    scene.add(irisHighlight);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // 1. Mirror-smooth liquid-chrome sculpted nucleus (indexed sphere for smooth normals)
+    // 1. Sculpted ceramic-pearl / brushed bronze nucleus (indexed sphere for mirror-smooth normals)
     const nucleusGeo = new THREE.SphereGeometry(0.98, 64, 64);
     const posAttr = nucleusGeo.attributes.position;
     const basePositions = new Float32Array(posAttr.array.length);
     basePositions.set(posAttr.array as Float32Array);
 
     const nucleusMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color('#1a1a28'),
-      metalness: 0.96,
-      roughness: 0.08,
+      color: new THREE.Color(initialDark ? '#2a2623' : '#ece6dc'),
+      metalness: initialDark ? 0.92 : 0.72,
+      roughness: initialDark ? 0.14 : 0.15,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
+      clearcoatRoughness: 0.06,
       reflectivity: 1.0,
-      envMapIntensity: 2.35,
-      emissive: new THREE.Color('#2e1065'),
-      emissiveIntensity: 0.22,
+      envMapIntensity: initialDark ? 2.1 : 1.75,
+      emissive: new THREE.Color(initialDark ? '#7c2d12' : '#c96442'),
+      emissiveIntensity: initialDark ? 0.18 : 0.07,
     });
     const nucleusMesh = new THREE.Mesh(nucleusGeo, nucleusMat);
     rootGroup.add(nucleusMesh);
 
-    // 2. Inner geodesic wireframe shell (precision analytical lattice)
+    // 2. Analytical geodesic wireframe cage
     const cageSourceGeo = new THREE.IcosahedronGeometry(1.4, 1);
     const cageEdgesGeo = new THREE.EdgesGeometry(cageSourceGeo);
     cageSourceGeo.dispose();
     const cageMat = new THREE.LineBasicMaterial({
-      color: new THREE.Color('#a78bfa'),
+      color: new THREE.Color(initialDark ? '#d97757' : '#535146'),
       transparent: true,
-      opacity: 0.24,
+      opacity: initialDark ? 0.28 : 0.24,
     });
     const cageLines = new THREE.LineSegments(cageEdgesGeo, cageMat);
     rootGroup.add(cageLines);
 
-    // 3. Three brushed-chrome orbital gyroscopic rings (Research · Reasoning · Creation)
-    const chromeRingMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#f0f0f7'),
-      metalness: 0.98,
-      roughness: 0.12,
-      envMapIntensity: 2.1,
+    // 3. Three distinct metallic gyroscopic orbital rings (Terracotta, Espresso Ink, Champagne)
+    const ringMatTerracotta = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(initialDark ? '#d97757' : '#c96442'),
+      metalness: 0.85,
+      roughness: 0.18,
+      envMapIntensity: 1.8,
+    });
+    const ringMatInk = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(initialDark ? '#c3c0b6' : '#28261b'),
+      metalness: 0.88,
+      roughness: 0.2,
+      envMapIntensity: 1.7,
+    });
+    const ringMatIris = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#9c87f5'),
+      metalness: 0.8,
+      roughness: 0.2,
+      envMapIntensity: 1.7,
     });
 
     const ringSpecs = [
-      { radius: 1.54, tube: 0.017, tiltX: 0.95, tiltY: 0.35, tiltZ: 0.2 },
-      { radius: 1.78, tube: 0.014, tiltX: -0.65, tiltY: 1.05, tiltZ: -0.45 },
-      { radius: 2.0, tube: 0.012, tiltX: 0.32, tiltY: -0.78, tiltZ: 1.1 },
+      { radius: 1.54, tube: 0.02, tiltX: 0.95, tiltY: 0.35, tiltZ: 0.2, mat: ringMatTerracotta },
+      { radius: 1.78, tube: 0.016, tiltX: -0.65, tiltY: 1.05, tiltZ: -0.45, mat: ringMatInk },
+      { radius: 2.0, tube: 0.014, tiltX: 0.32, tiltY: -0.78, tiltZ: 1.1, mat: ringMatIris },
     ];
 
     const rings: THREE.Mesh[] = [];
@@ -185,24 +212,52 @@ export default function IntelligenceCoreCanvas({
     for (const spec of ringSpecs) {
       const geo = new THREE.TorusGeometry(spec.radius, spec.tube, 24, 128);
       ringGeos.push(geo);
-      const mesh = new THREE.Mesh(geo, chromeRingMat);
+      const mesh = new THREE.Mesh(geo, spec.mat);
       mesh.rotation.set(spec.tiltX, spec.tiltY, spec.tiltZ);
       rootGroup.add(mesh);
       rings.push(mesh);
     }
 
-    // 4. Single restrained violet satellite node orbiting outer ring
-    const nodeGeo = new THREE.OctahedronGeometry(0.085, 0);
+    // 4. Vivid terracotta orbiting satellite node
+    const nodeGeo = new THREE.OctahedronGeometry(0.095, 0);
     const nodeMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#c4b5fd'),
-      emissive: new THREE.Color('#8B5CF6'),
-      emissiveIntensity: 1.5,
-      metalness: 0.5,
+      color: new THREE.Color('#c96442'),
+      emissive: new THREE.Color('#c96442'),
+      emissiveIntensity: 0.65,
+      metalness: 0.55,
       roughness: 0.2,
     });
     const nodeMesh = new THREE.Mesh(nodeGeo, nodeMat);
     nodeMesh.position.set(2.0, 0, 0);
     rings[2]?.add(nodeMesh);
+
+    // Sync 3D lighting & materials if user toggles Light/Dark theme
+    const applyTheme = (isDark: boolean) => {
+      const nextEnv = createStudioEnvironment(renderer, isDark);
+      scene.environment = nextEnv;
+      envTexture.dispose();
+      envTexture = nextEnv;
+
+      ambient.intensity = isDark ? 0.35 : 0.7;
+      nucleusMat.color.set(isDark ? '#2a2623' : '#ece6dc');
+      nucleusMat.metalness = isDark ? 0.92 : 0.72;
+      nucleusMat.emissive.set(isDark ? '#7c2d12' : '#c96442');
+      nucleusMat.emissiveIntensity = isDark ? 0.18 : 0.07;
+
+      cageMat.color.set(isDark ? '#d97757' : '#535146');
+      cageMat.opacity = isDark ? 0.28 : 0.24;
+
+      ringMatTerracotta.color.set(isDark ? '#d97757' : '#c96442');
+      ringMatInk.color.set(isDark ? '#c3c0b6' : '#28261b');
+    };
+
+    const classObserver = new MutationObserver(() => {
+      applyTheme(document.documentElement.classList.contains('dark'));
+    });
+    classObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
 
     const handleResize = () => {
       const width = container.clientWidth || 1;
@@ -216,7 +271,6 @@ export default function IntelligenceCoreCanvas({
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
-    // Damped pointer tracking without React state updates
     const pointerTarget = { x: 0, y: 0 };
     const pointerCurrent = { x: 0, y: 0 };
 
@@ -234,7 +288,6 @@ export default function IntelligenceCoreCanvas({
     };
     renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
 
-    // Pause render loop when scrolled off-screen or tab hidden
     let isVisible = true;
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
@@ -254,7 +307,6 @@ export default function IntelligenceCoreCanvas({
       const elapsed = (now - startTime) * 0.001;
       const scrollProgress = scrollProxyRef.current.progress;
 
-      // Subtle harmonic breathing on the liquid-chrome nucleus vertices
       const arr = posAttr.array as Float32Array;
       for (let i = 0; i < arr.length; i += 3) {
         const bx = basePositions[i];
@@ -264,7 +316,7 @@ export default function IntelligenceCoreCanvas({
           Math.sin(bx * 2.4 + elapsed * 1.15) *
           Math.cos(by * 2.2 - elapsed * 0.95) *
           Math.sin(bz * 2.1 + elapsed * 0.85);
-        const scale = 1 + wave * 0.055;
+        const scale = 1 + wave * 0.05;
         arr[i] = bx * scale;
         arr[i + 1] = by * scale;
         arr[i + 2] = bz * scale;
@@ -272,11 +324,9 @@ export default function IntelligenceCoreCanvas({
       posAttr.needsUpdate = true;
       nucleusGeo.computeVertexNormals();
 
-      // Smooth pointer interpolation
       pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * 0.045;
       pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * 0.045;
 
-      // Combine subtle idle spin + pointer tilt + GSAP ScrollTrigger scroll proxy
       rootGroup.rotation.y =
         elapsed * 0.18 + pointerCurrent.x * 0.42 + scrollProgress * 1.35;
       rootGroup.rotation.x =
@@ -296,6 +346,7 @@ export default function IntelligenceCoreCanvas({
 
     return () => {
       cancelAnimationFrame(rafId);
+      classObserver.disconnect();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
@@ -306,7 +357,9 @@ export default function IntelligenceCoreCanvas({
       cageEdgesGeo.dispose();
       cageMat.dispose();
       ringGeos.forEach((g) => g.dispose());
-      chromeRingMat.dispose();
+      ringMatTerracotta.dispose();
+      ringMatInk.dispose();
+      ringMatIris.dispose();
       nodeGeo.dispose();
       nodeMat.dispose();
       envTexture.dispose();

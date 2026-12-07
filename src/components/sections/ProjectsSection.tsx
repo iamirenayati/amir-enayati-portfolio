@@ -23,7 +23,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="border-b border-white/[0.08] py-20 lg:py-28"
+      className="border-b border-border py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="gsap-reveal">
@@ -47,36 +47,35 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        {/* Additional Applied Projects — Clean Architectural Ledger */}
-        <div className="gsap-reveal mt-16 border-t border-white/[0.12] pt-12">
+        <div className="gsap-reveal mt-16 border-t border-border pt-12">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#8B5CF6]">
+            <h3 className="font-mono-tech text-xs font-medium uppercase tracking-[0.18em] text-primary">
               Additional Applied Projects
             </h3>
-            <span className="font-mono-tech text-[11px] text-zinc-500">
+            <span className="font-mono-tech text-[11px] text-muted-foreground">
               Thesis · Workflow Automation · Operational Analytics
             </span>
           </div>
 
-          <div className="grid divide-y divide-white/[0.08] border-y border-white/[0.08] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <div className="grid divide-y divide-border border-y border-border bg-sidebar/60 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {additional.map((project) => {
               const Icon = ADDITIONAL_ICON_MAP[project.icon] ?? Brain;
               return (
                 <article
                   key={project.id}
-                  className="flex flex-col justify-between p-6 transition-colors hover:bg-[#0B0B11]"
+                  className="flex flex-col justify-between p-6 transition-colors hover:bg-popover"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <Icon className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
-                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                      <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                         {project.statusBadge}
                       </span>
                     </div>
-                    <h4 className="font-display mt-4 text-xl font-bold text-[#F3F3F7]">
+                    <h4 className="font-display mt-4 text-xl font-bold text-card-foreground">
                       {project.title}
                     </h4>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A4A4B3]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-foreground">
                       {project.description}
                     </p>
                   </div>
@@ -85,7 +84,7 @@ export function ProjectsSection() {
                     {project.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="border border-white/[0.08] px-2 py-0.5 font-mono-tech text-[10px] text-zinc-400"
+                        className="border border-border bg-background px-2 py-0.5 font-mono-tech text-[10px] text-muted-foreground"
                       >
                         {tag}
                       </li>

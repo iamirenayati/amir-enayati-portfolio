@@ -17,22 +17,22 @@ function StaticCoreEmblem() {
       className="relative flex h-full w-full items-center justify-center"
       aria-hidden="true"
     >
-      <div className="absolute h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.22)_0%,rgba(11,11,17,0.02)_70%)]" />
+      <div className="absolute h-56 w-56 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--primary)_22%,transparent)_0%,transparent_72%)]" />
       <svg
         viewBox="0 0 320 320"
         className="h-[82%] w-[82%] max-h-[340px] max-w-[340px]"
       >
         <defs>
-          <radialGradient id="coreChrome" cx="38%" cy="32%" r="68%">
-            <stop offset="0%" stopColor="#F3F3F7" stopOpacity="0.9" />
-            <stop offset="35%" stopColor="#4C1D95" stopOpacity="0.65" />
-            <stop offset="72%" stopColor="#141422" stopOpacity="0.96" />
-            <stop offset="100%" stopColor="#050508" stopOpacity="1" />
+          <radialGradient id="coreWarmPearl" cx="36%" cy="30%" r="68%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
+            <stop offset="42%" stopColor="var(--secondary)" stopOpacity="0.92" />
+            <stop offset="78%" stopColor="var(--primary)" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="var(--card-foreground)" stopOpacity="0.82" />
           </radialGradient>
-          <linearGradient id="ringChrome" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F3F3F7" stopOpacity="0.75" />
-            <stop offset="50%" stopColor="#8B5CF6" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#F3F3F7" stopOpacity="0.25" />
+          <linearGradient id="ringTerracotta" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.95" />
+            <stop offset="55%" stopColor="var(--chart-2)" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.35" />
           </linearGradient>
         </defs>
 
@@ -41,7 +41,7 @@ function StaticCoreEmblem() {
           cy="160"
           r="128"
           fill="none"
-          stroke="rgba(255,255,255,0.09)"
+          stroke="var(--border)"
           strokeWidth="1"
           strokeDasharray="3 6"
         />
@@ -52,8 +52,8 @@ function StaticCoreEmblem() {
           ry="48"
           transform="rotate(-28 160 160)"
           fill="none"
-          stroke="url(#ringChrome)"
-          strokeWidth="1.4"
+          stroke="url(#ringTerracotta)"
+          strokeWidth="1.7"
         />
         <ellipse
           cx="160"
@@ -62,8 +62,9 @@ function StaticCoreEmblem() {
           ry="44"
           transform="rotate(34 160 160)"
           fill="none"
-          stroke="rgba(243,243,247,0.34)"
-          strokeWidth="1.1"
+          stroke="var(--secondary-foreground)"
+          strokeOpacity="0.55"
+          strokeWidth="1.2"
         />
         <ellipse
           cx="160"
@@ -72,17 +73,26 @@ function StaticCoreEmblem() {
           ry="34"
           transform="rotate(86 160 160)"
           fill="none"
-          stroke="rgba(167,139,250,0.45)"
-          strokeWidth="1"
+          stroke="var(--chart-2)"
+          strokeOpacity="0.65"
+          strokeWidth="1.2"
         />
-        <circle cx="160" cy="160" r="52" fill="url(#coreChrome)" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
+        <circle
+          cx="160"
+          cy="160"
+          r="52"
+          fill="url(#coreWarmPearl)"
+          stroke="var(--border)"
+          strokeWidth="1.2"
+        />
         <polygon
           points="160,104 208,132 208,188 160,216 112,188 112,132"
           fill="none"
-          stroke="rgba(196,181,253,0.38)"
+          stroke="var(--secondary-foreground)"
+          strokeOpacity="0.4"
           strokeWidth="1"
         />
-        <circle cx="248" cy="110" r="4.5" fill="#8B5CF6" />
+        <circle cx="248" cy="110" r="5" fill="var(--primary)" />
       </svg>
     </div>
   );
@@ -113,12 +123,12 @@ export function IntelligenceCoreStage({
 
   return (
     <figure className="relative flex flex-col">
-      <div className="relative aspect-square w-full max-h-[440px] overflow-hidden border border-white/[0.1] bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,0.12)_0%,rgba(11,11,17,0.92)_62%,#050508_100%)]">
+      <div className="relative aspect-square w-full max-h-[440px] overflow-hidden border border-border bg-sidebar bg-[radial-gradient(circle_at_50%_42%,color-mix(in_srgb,var(--primary)_14%,transparent)_0%,color-mix(in_srgb,var(--chart-2)_7%,transparent)_46%,transparent_78%)]">
         {/* Corner precision ticks */}
-        <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-2.5 w-2.5 border-l border-t border-white/25" />
-        <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 border-r border-t border-white/25" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-white/25" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-2.5 w-2.5 border-b border-r border-white/25" />
+        <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-2.5 w-2.5 border-l border-t border-input" />
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 border-r border-t border-input" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-input" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-2.5 w-2.5 border-b border-r border-input" />
 
         {enableWebGL ? (
           <Suspense fallback={<StaticCoreEmblem />}>
@@ -132,9 +142,9 @@ export function IntelligenceCoreStage({
         )}
       </div>
 
-      <figcaption className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-2.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+      <figcaption className="mt-3 flex items-center justify-between border-t border-border pt-2.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
         <span>The Intelligence Core</span>
-        <span className="text-zinc-400">Research · Reasoning · Creation</span>
+        <span className="text-foreground">Research · Reasoning · Creation</span>
       </figcaption>
     </figure>
   );

@@ -13,38 +13,38 @@ function LedgerGroup({
 }) {
   return (
     <div>
-      <h3 className="mb-4 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8B5CF6]">
+      <h3 className="mb-4 font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] text-primary">
         {heading}
       </h3>
-      <ol className="divide-y divide-white/[0.09] border-y border-white/[0.1]">
+      <ol className="divide-y divide-border border-y border-border">
         {items.map((item) => (
           <li
             key={item.id}
-            className="gsap-reveal grid gap-4 py-6 transition-colors hover:bg-[#0B0B11]/70 sm:grid-cols-12 sm:gap-6 sm:px-3"
+            className="gsap-reveal grid gap-4 py-6 transition-colors hover:bg-sidebar/80 sm:grid-cols-12 sm:gap-6 sm:px-3"
           >
             <div className="sm:col-span-4">
-              <time className="font-mono-tech text-xs text-[#8B5CF6]">
+              <time className="font-mono-tech text-xs font-medium text-primary">
                 {item.period}
               </time>
-              <p className="mt-1.5 text-sm font-medium text-zinc-300">
+              <p className="mt-1.5 text-sm font-semibold text-card-foreground">
                 {item.organization}
               </p>
               {item.location && !item.organization.includes(item.location) ? (
-                <p className="font-mono-tech text-[11px] text-zinc-500">
+                <p className="font-mono-tech text-[11px] text-muted-foreground">
                   {item.location}
                 </p>
               ) : null}
             </div>
 
             <div className="sm:col-span-8">
-              <h4 className="font-display text-xl font-bold text-[#F3F3F7]">
+              <h4 className="font-display text-xl font-bold text-card-foreground">
                 {item.role}
               </h4>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#A4A4B3]">
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground">
                 {item.highlights.map((bullet) => (
                   <li key={bullet} className="flex items-start gap-2.5">
                     <span
-                      className="mt-2 h-1 w-1 shrink-0 bg-[#8B5CF6]"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-primary"
                       aria-hidden="true"
                     />
                     <span>{bullet}</span>
@@ -66,7 +66,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="border-b border-white/[0.08] py-20 lg:py-28"
+      className="border-b border-border py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">

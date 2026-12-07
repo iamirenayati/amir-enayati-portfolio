@@ -23,9 +23,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         ref={rootRef}
-        className="relative min-h-screen overflow-x-clip bg-[#050508] text-[#F3F3F7]"
+        className="relative min-h-screen overflow-x-clip bg-background text-foreground"
       >
-        {/* Subtle atmospheric film grain */}
+        {/* Subtle studio paper grain */}
         <div
           aria-hidden="true"
           className="film-grain pointer-events-none fixed inset-0 z-40"

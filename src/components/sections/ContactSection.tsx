@@ -39,7 +39,7 @@ export function ContactSection() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${profile.identity.contact.email}`}
-                className="inline-flex min-h-[46px] items-center gap-2.5 bg-[#F3F3F7] px-5 py-2.5 text-sm font-semibold text-[#050508] transition-colors hover:bg-white"
+                className="inline-flex min-h-[46px] items-center gap-2.5 bg-card-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>{profile.identity.contact.email}</span>
@@ -48,16 +48,16 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={() => void handleCopyEmail()}
-                className="inline-flex min-h-[46px] items-center gap-2 border border-white/15 bg-[#0B0B11] px-4 py-2.5 font-mono-tech text-xs uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#8B5CF6] hover:text-white"
+                className="inline-flex min-h-[46px] items-center gap-2 border border-border bg-popover px-4 py-2.5 font-mono-tech text-xs font-medium uppercase tracking-wider text-card-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 {copied ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                    <Copy className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                     <span>Copy Email</span>
                   </>
                 )}
@@ -66,13 +66,13 @@ export function ContactSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="divide-y divide-white/[0.08] border border-white/[0.1] bg-[#0B0B11]">
+            <div className="divide-y divide-border border border-border bg-popover">
               <div className="flex items-center justify-between px-5 py-4">
-                <span className="flex items-center gap-2.5 text-xs text-zinc-400">
-                  <MapPin className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+                <span className="flex items-center gap-2.5 text-xs text-muted-foreground">
+                  <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>Location</span>
                 </span>
-                <span className="font-mono-tech text-xs text-zinc-200">
+                <span className="font-mono-tech text-xs font-medium text-card-foreground">
                   {profile.identity.location}
                 </span>
               </div>
@@ -81,13 +81,13 @@ export function ContactSection() {
                 href={profile.identity.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[52px] items-center justify-between px-5 py-4 text-sm text-zinc-200 transition-colors hover:bg-white/[0.03] hover:text-white"
+                className="flex min-h-[52px] items-center justify-between px-5 py-4 text-sm font-medium text-card-foreground transition-colors hover:bg-sidebar hover:text-primary"
               >
                 <span className="flex items-center gap-2.5">
-                  <Github className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+                  <Github className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>GitHub</span>
                 </span>
-                <span className="font-mono-tech text-xs text-zinc-400">
+                <span className="font-mono-tech text-xs text-muted-foreground">
                   @iamirenayati
                 </span>
               </a>
@@ -96,13 +96,13 @@ export function ContactSection() {
                 href={profile.identity.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[52px] items-center justify-between px-5 py-4 text-sm text-zinc-200 transition-colors hover:bg-white/[0.03] hover:text-white"
+                className="flex min-h-[52px] items-center justify-between px-5 py-4 text-sm font-medium text-card-foreground transition-colors hover:bg-sidebar hover:text-primary"
               >
                 <span className="flex items-center gap-2.5">
-                  <Linkedin className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+                  <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>LinkedIn</span>
                 </span>
-                <span className="font-mono-tech text-xs text-zinc-400">
+                <span className="font-mono-tech text-xs text-muted-foreground">
                   /in/amir-hossein-enayati
                 </span>
               </a>
@@ -110,13 +110,13 @@ export function ContactSection() {
               <a
                 href={profile.identity.resumeUrl}
                 download={profile.identity.resumeFileName}
-                className="flex min-h-[52px] items-center justify-between bg-[#8B5CF6]/10 px-5 py-4 text-sm font-medium text-white transition-colors hover:bg-[#8B5CF6]/20"
+                className="flex min-h-[52px] items-center justify-between bg-primary px-5 py-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 <span className="flex items-center gap-2.5">
-                  <Download className="h-4 w-4 text-[#8B5CF6]" aria-hidden="true" />
+                  <Download className="h-4 w-4" aria-hidden="true" />
                   <span>Download Resume PDF</span>
                 </span>
-                <span className="font-mono-tech text-xs uppercase tracking-wider text-violet-200">
+                <span className="font-mono-tech text-xs uppercase tracking-wider">
                   PDF
                 </span>
               </a>

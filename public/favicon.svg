@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Amir Hossein Enayati AE monogram">
-  <rect width="64" height="64" rx="14" fill="#0B0B10"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.5"/>
-  <path d="M16 44L24.2 20H28.8L37 44H32.6L30.8 38.2H22.2L20.4 44H16ZM23.3 34.6H29.7L26.5 24.4L23.3 34.6Z" fill="#F8FAFC"/>
-  <path d="M39.5 44V20H50.5V23.8H43.7V30H49.8V33.6H43.7V40.2H50.8V44H39.5Z" fill="#8B5CF6"/>
+  <rect width="64" height="64" rx="10" fill="#FAF9F5"/>
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="none" stroke="#DAD9D4" stroke-width="2"/>
+  <path d="M16 44L24.2 20H28.8L37 44H32.6L30.8 38.2H22.2L20.4 44H16ZM23.3 34.6H29.7L26.5 24.4L23.3 34.6Z" fill="#141413"/>
+  <path d="M39.5 44V20H50.5V23.8H43.7V30H49.8V33.6H43.7V40.2H50.8V44H39.5Z" fill="#C96442"/>
 </svg>
