@@ -1,68 +1,55 @@
 import profile from '../../data/profile.json';
-import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
 export function AboutSection() {
   return (
-    <section
-      id="about"
-      className="border-b border-white/[0.06] py-16 sm:py-20"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <SectionHeader
-            eyebrow="01 · About &amp; Stack"
-            title="Bridging business workflows and applied AI"
-          />
-        </Reveal>
+    <section id="about" className="border-b border-border py-20 lg:py-28">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="gsap-reveal lg:col-span-4">
+            <SectionHeader
+              index="01 / 07"
+              eyebrow="Profile &amp; Stack"
+              title="Turning ambiguous workflows into working AI tools"
+            />
+          </div>
 
-        <div className="grid gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5" delay={0.05}>
-            <div className="surface-card h-full rounded-2xl p-6 sm:p-7">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-200">
-                Profile Summary
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                {profile.about.summary}
-              </p>
+          <div className="lg:col-span-8">
+            <p className="gsap-reveal max-w-[58ch] text-lg font-medium leading-relaxed text-card-foreground sm:text-xl lg:text-[1.4rem] lg:leading-[1.6]">
+              {profile.about.summary}
+            </p>
 
-              <div className="mt-6 border-t border-white/[0.07] pt-5">
-                <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-                  Engineering Focus
-                </p>
-                <ul className="mt-3 space-y-2">
-                  {profile.about.engineeringFocus.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2.5 text-sm text-zinc-300"
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[#8B5CF6]"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal className="lg:col-span-7" delay={0.1}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {profile.technicalFocus.map((category) => (
+            {/* Engineering Focus Hairline Strip */}
+            <div className="gsap-reveal mt-10 grid border border-border bg-sidebar shadow-[0_1px_2px_rgba(20,20,19,0.04)] sm:grid-cols-3">
+              {profile.about.engineeringFocus.map((focus, idx) => (
                 <div
-                  key={category.id}
-                  className="surface-card rounded-2xl p-5"
+                  key={focus}
+                  className={`p-5 ${
+                    idx < 2 ? 'sm:border-r sm:border-border' : ''
+                  } ${idx > 0 ? 'border-t border-border sm:border-t-0' : ''}`}
                 >
-                  <h3 className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#8B5CF6]">
+                  <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                    Focus 0{idx + 1}
+                  </p>
+                  <p className="mt-2 text-base font-semibold text-card-foreground">
+                    {focus}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Technical Focus Open Matrix */}
+            <div className="gsap-reveal mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {profile.technicalFocus.map((category) => (
+                <div key={category.id}>
+                  <h3 className="border-b border-input pb-2.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-primary sm:text-[13px]">
                     {category.label}
                   </h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
+                  <ul className="mt-3.5 space-y-2.5">
                     {category.items.map((skill) => (
                       <li
                         key={skill}
-                        className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-zinc-200"
+                        className="text-[15px] font-medium text-foreground"
                       >
                         {skill}
                       </li>
@@ -71,7 +58,7 @@ export function AboutSection() {
                 </div>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>
