@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import { ArrowUpRight, Github, X } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import type { ProjectItem } from '../../types/portfolio';
 import { ArchitectureSchematic } from './ArchitectureSchematic';
 
@@ -16,6 +17,7 @@ export function ProjectCaseStudyModal({
   project,
   onClose,
 }: ProjectCaseStudyModalProps) {
+  const { ui } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -64,7 +66,7 @@ export function ProjectCaseStudyModal({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close case study"
+              aria-label={ui.caseStudyModal.closeAria}
               className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center border border-input bg-sidebar text-card-foreground transition-colors hover:border-primary hover:text-primary"
             >
               <X className="h-4 w-4" />
@@ -74,7 +76,7 @@ export function ProjectCaseStudyModal({
           <div className="mt-6 space-y-7">
             <div>
               <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Overview
+                {ui.caseStudyModal.overview}
               </h3>
               <p className="mt-2.5 text-base leading-relaxed text-foreground">
                 {project.caseStudy?.overview ?? project.description}
@@ -84,7 +86,7 @@ export function ProjectCaseStudyModal({
             {screenshots.length > 0 || project.media?.imageUrl || videoSrc ? (
               <div className="space-y-4">
                 <h3 className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                  Visual Media
+                  {ui.caseStudyModal.visualMedia}
                 </h3>
                 {videoSrc ? (
                   <video
@@ -116,7 +118,7 @@ export function ProjectCaseStudyModal({
             {project.caseStudy?.diagramType ? (
               <div>
                 <h3 className="mb-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  Architecture Flow
+                  {ui.caseStudyModal.architectureFlow}
                 </h3>
                 <ArchitectureSchematic
                   type={project.caseStudy.diagramType}
@@ -128,7 +130,7 @@ export function ProjectCaseStudyModal({
                       key={step}
                       className="flex items-start gap-3 border border-border bg-sidebar p-3.5 text-sm leading-relaxed text-card-foreground"
                     >
-                      <span className="font-mono-tech font-semibold text-primary">
+                      <span dir="ltr" className="ltr-tech font-semibold text-primary">
                         0{idx + 1}
                       </span>
                       <span>{step}</span>
@@ -141,7 +143,7 @@ export function ProjectCaseStudyModal({
             {project.caseStudy?.technicalHighlights.length ? (
               <div>
                 <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  Technical Highlights
+                  {ui.caseStudyModal.technicalHighlights}
                 </h3>
                 <ul className="mt-3 space-y-2">
                   {project.caseStudy.technicalHighlights.map((item) => (
@@ -162,7 +164,7 @@ export function ProjectCaseStudyModal({
 
             <div className="border border-input/80 bg-sidebar p-4">
               <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                Implementation Status
+                {ui.caseStudyModal.implementationStatus}
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-foreground sm:text-[15px]">
                 {project.caseStudy?.implementationStatus ?? project.statusBadge}
@@ -190,7 +192,7 @@ export function ProjectCaseStudyModal({
                     className="inline-flex min-h-[38px] items-center gap-2 border border-border px-3.5 py-1.5 text-xs text-card-foreground transition-colors hover:border-primary hover:text-primary"
                   >
                     <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>GitHub</span>
+                    <span>{ui.caseStudyModal.github}</span>
                   </a>
                 ) : null}
                 {project.links?.liveDemoUrl ? (
@@ -200,8 +202,8 @@ export function ProjectCaseStudyModal({
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[38px] items-center gap-1.5 bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                   >
-                    <span>Live Demo</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{ui.caseStudyModal.liveDemo}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
                   </a>
                 ) : null}
                 <button
@@ -209,7 +211,7 @@ export function ProjectCaseStudyModal({
                   onClick={onClose}
                   className="inline-flex min-h-[38px] items-center border border-border bg-sidebar px-4 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-card-foreground transition-colors hover:border-primary hover:text-primary"
                 >
-                  Close
+                  {ui.caseStudyModal.close}
                 </button>
               </div>
             </div>

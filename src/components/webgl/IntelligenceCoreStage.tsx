@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import type { ScrollCoreProxy } from './IntelligenceCoreCanvas';
 
 const IntelligenceCoreCanvas = lazy(() => import('./IntelligenceCoreCanvas'));
@@ -103,6 +104,7 @@ function StaticCoreEmblem() {
 export function IntelligenceCoreStage({
   scrollProxyRef,
 }: IntelligenceCoreStageProps) {
+  const { ui } = useLanguage();
   const [enableWebGL, setEnableWebGL] = useState(false);
 
   useEffect(() => {
@@ -145,8 +147,8 @@ export function IntelligenceCoreStage({
       </div>
 
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border pt-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.09em] text-muted-foreground sm:text-xs">
-        <span>The Intelligence Core</span>
-        <span className="text-card-foreground">Research · Reasoning · Creation</span>
+        <span>{ui.coreStage.title}</span>
+        <span className="text-card-foreground">{ui.coreStage.subtitle}</span>
       </figcaption>
     </figure>
   );

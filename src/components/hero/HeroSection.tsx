@@ -1,5 +1,5 @@
 import { ArrowRight, Download, Github, Linkedin, Sparkles } from 'lucide-react';
-import profile from '../../data/profile.json';
+import { useLanguage } from '../../context/LanguageContext';
 import type { ScrollCoreProxy } from '../webgl/IntelligenceCoreCanvas';
 import { IntelligenceCoreStage } from '../webgl/IntelligenceCoreStage';
 
@@ -8,6 +8,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
+  const { isFa, profile, ui } = useLanguage();
   return (
     <section
       id="home"
@@ -29,7 +30,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
           <div className="hero-stagger flex flex-col gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:text-[13px]">
             <span className="inline-flex items-center gap-2 text-card-foreground">
               <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
-              The AI-Native Builder
+              {ui.hero.badge}
             </span>
             <span className="hidden text-input sm:inline" aria-hidden="true">/</span>
             <span className="text-foreground">{profile.identity.location}</span>
@@ -38,7 +39,11 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
           <h1
             id="hero-heading"
             tabIndex={-1}
-            className="hero-stagger font-display mt-4 text-[2.7rem] font-extrabold uppercase leading-[0.94] tracking-[-0.04em] text-card-foreground sm:text-[4rem] lg:text-[4.65rem] xl:text-[5.2rem]"
+            className={`hero-stagger font-display mt-4 font-extrabold text-card-foreground ${
+              isFa
+                ? 'text-[2.65rem] leading-[1.12] tracking-normal sm:text-[3.75rem] lg:text-[4.35rem] xl:text-[4.8rem]'
+                : 'text-[2.7rem] uppercase leading-[0.94] tracking-[-0.04em] sm:text-[4rem] lg:text-[4.65rem] xl:text-[5.2rem]'
+            }`}
           >
             {profile.identity.firstName}
             <span className="block text-primary">
@@ -51,7 +56,9 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
           </p>
 
           <p className="hero-stagger mt-3 max-w-[52ch] text-base leading-relaxed text-foreground sm:text-lg">
-            &ldquo;{profile.identity.heroStatement}&rdquo;
+            {isFa
+              ? `«${profile.identity.heroStatement}»`
+              : `“${profile.identity.heroStatement}”`}
           </p>
 
           <div className="hero-stagger mt-7 flex flex-wrap items-center gap-3">
@@ -59,8 +66,8 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
               href="#projects"
               className="inline-flex min-h-[46px] items-center gap-2.5 bg-card-foreground px-5 py-2.5 text-sm font-semibold text-background transition-opacity hover:opacity-90 sm:text-[15px]"
             >
-              <span>Explore Projects</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>{ui.hero.exploreProjects}</span>
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </a>
 
             <a
@@ -68,7 +75,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
               className="inline-flex min-h-[46px] items-center gap-2 bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:text-[15px]"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <span>Ask Amir AI</span>
+              <span>{ui.hero.askAmirAi}</span>
             </a>
 
             <a
@@ -77,7 +84,7 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
               className="inline-flex min-h-[46px] items-center gap-2 border border-input bg-popover px-5 py-2.5 text-sm font-semibold text-card-foreground transition-colors hover:border-primary hover:text-primary sm:text-[15px]"
             >
               <Download className="h-4 w-4 text-primary" aria-hidden="true" />
-              <span>Download CV</span>
+              <span>{ui.hero.downloadCv}</span>
             </a>
           </div>
 
@@ -86,22 +93,22 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
               href={profile.identity.contact.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Amir Hossein Enayati on GitHub"
+              aria-label={ui.hero.githubAria}
               className="inline-flex min-h-[38px] items-center gap-2 font-mono-tech text-sm font-medium text-foreground transition-colors hover:text-primary"
             >
-              <Github className="h-4 w-4 text-primary" aria-hidden="true" />
-              <span>github.com/iamirenayati</span>
+              <Github className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <span dir="ltr" className="ltr-tech">github.com/iamirenayati</span>
             </a>
             <span className="hidden text-input sm:inline" aria-hidden="true">·</span>
             <a
               href={profile.identity.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Amir Hossein Enayati on LinkedIn"
+              aria-label={ui.hero.linkedinAria}
               className="inline-flex min-h-[38px] items-center gap-2 font-mono-tech text-sm font-medium text-foreground transition-colors hover:text-primary"
             >
-              <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
-              <span>linkedin.com/in/amir-hossein-enayati</span>
+              <Linkedin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <span dir="ltr" className="ltr-tech">linkedin.com/in/amir-hossein-enayati</span>
             </a>
           </div>
         </div>
@@ -116,28 +123,28 @@ export function HeroSection({ scrollProxyRef }: HeroSectionProps) {
       <div className="relative mx-auto mt-8 w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="chrome-rule mb-5" aria-hidden="true" />
         <dl className="grid gap-4 text-sm sm:grid-cols-3 sm:gap-6">
-          <div className="sm:border-r sm:border-border sm:pr-6">
+          <div className="sm:border-e sm:border-border sm:pe-6">
             <dt className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Current Practice
+              {ui.hero.telemetry.practiceLabel}
             </dt>
             <dd className="mt-1 font-medium text-card-foreground">
-              Independent AI Engineer · Pardis Technology Park ecosystem
+              {ui.hero.telemetry.practiceValue}
             </dd>
           </div>
-          <div className="sm:border-r sm:border-border sm:pr-6">
+          <div className="sm:border-e sm:border-border sm:pe-6">
             <dt className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Graduate Track
+              {ui.hero.telemetry.graduateLabel}
             </dt>
             <dd className="mt-1 font-medium text-card-foreground">
-              M.Sc. Artificial Intelligence · Shahid Beheshti University (In Progress)
+              {ui.hero.telemetry.graduateValue}
             </dd>
           </div>
           <div>
             <dt className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Engineering Core
+              {ui.hero.telemetry.coreLabel}
             </dt>
-            <dd className="mt-1 font-medium text-card-foreground">
-              LLMs · RAG · MCP · AI Agents · Local AI · Python / SQL / n8n
+            <dd dir="ltr" className="mt-1 font-medium text-card-foreground rtl:text-end">
+              {ui.hero.telemetry.coreValue}
             </dd>
           </div>
         </dl>

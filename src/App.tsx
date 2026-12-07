@@ -11,6 +11,7 @@ import { ExperienceSection } from './components/sections/ExperienceSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { PrototypesSection } from './components/sections/PrototypesSection';
 import type { ScrollCoreProxy } from './components/webgl/IntelligenceCoreCanvas';
+import { LanguageProvider } from './context/LanguageContext';
 import { useScrollChoreography } from './hooks/useScrollChoreography';
 
 export default function App() {
@@ -21,29 +22,31 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        ref={rootRef}
-        className="relative min-h-screen overflow-x-clip bg-background text-foreground"
-      >
-        {/* Subtle studio paper grain */}
+      <LanguageProvider>
         <div
-          aria-hidden="true"
-          className="film-grain pointer-events-none fixed inset-0 z-40"
-        />
+          ref={rootRef}
+          className="relative min-h-screen overflow-x-clip bg-background text-foreground"
+        >
+          {/* Subtle studio paper grain */}
+          <div
+            aria-hidden="true"
+            className="film-grain pointer-events-none fixed inset-0 z-40"
+          />
 
-        <Navbar />
-        <main id="main-content" className="relative z-10">
-          <HeroSection scrollProxyRef={scrollProxyRef} />
-          <AboutSection />
-          <ProjectsSection />
-          <PrototypesSection />
-          <ExperienceSection />
-          <EducationSection />
-          <AskAmirAI />
-          <ContactSection />
-        </main>
-        <Footer />
-      </div>
+          <Navbar />
+          <main id="main-content" className="relative z-10">
+            <HeroSection scrollProxyRef={scrollProxyRef} />
+            <AboutSection />
+            <ProjectsSection />
+            <PrototypesSection />
+            <ExperienceSection />
+            <EducationSection />
+            <AskAmirAI />
+            <ContactSection />
+          </main>
+          <Footer />
+        </div>
+      </LanguageProvider>
     </MotionConfig>
   );
 }

@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Brain, Mail, MapPin } from 'lucide-react';
-import profile from '../../data/profile.json';
+import { useLanguage } from '../../context/LanguageContext';
 import type { ProjectIconKey, ProjectItem } from '../../types/portfolio';
 import { ProjectCaseStudyModal } from '../projects/ProjectCaseStudyModal';
 import { ProjectShowcase } from '../projects/ProjectShowcase';
 import { SectionHeader } from '../ui/SectionHeader';
-
-const allProjects = profile.projects as ProjectItem[];
 
 const ADDITIONAL_ICON_MAP: Partial<Record<ProjectIconKey, typeof Brain>> = {
   brain: Brain,
@@ -15,10 +13,14 @@ const ADDITIONAL_ICON_MAP: Partial<Record<ProjectIconKey, typeof Brain>> = {
 };
 
 export function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const { profile, ui } = useLanguage();
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
 
+  const allProjects = profile.projects as ProjectItem[];
   const featured = allProjects.filter((p) => p.category === 'featured');
   const additional = allProjects.filter((p) => p.category === 'additional');
+  const selectedProject =
+    allProjects.find((p) => p.id === selectedProjectId) ?? null;
 
   return (
     <section
@@ -28,10 +30,10 @@ export function ProjectsSection() {
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="gsap-reveal">
           <SectionHeader
-            index="02 / 07"
-            eyebrow="Selected AI Portfolio"
-            title="Flagship AI prototypes &amp; system architectures"
-            subtitle="Open-source-based and local AI prototypes engineered around agentic RAG, read-only Text-to-SQL safety, and MCP workflows. Select any showcase to inspect its full case study."
+            index={ui.projects.index}
+            eyebrow={ui.projects.eyebrow}
+            title={ui.projects.title}
+            subtitle={ui.projects.subtitle}
           />
         </div>
 
@@ -40,9 +42,9 @@ export function ProjectsSection() {
             <ProjectShowcase
               key={project.id}
               project={project}
-              indexNumber={`EXHIBIT 0${idx + 1}`}
+              indexNumber={`${ui.projects.exhibitPrefix} 0${idx + 1}`}
               reverse={idx % 2 === 1}
-              onInspect={setSelectedProject}
+              onInspect={(p) => setSelectedProjectId(p.id)}
             />
           ))}
         </div>
@@ -50,14 +52,14 @@ export function ProjectsSection() {
         <div className="gsap-reveal mt-16 border-t border-border pt-12">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-mono-tech text-[13px] font-semibold uppercase tracking-[0.16em] text-primary">
-              Additional Applied Projects
+              {ui.projects.additionalHeading}
             </h3>
             <span className="font-mono-tech text-xs font-medium text-muted-foreground">
-              Thesis · Workflow Automation · Operational Analytics
+              {ui.projects.additionalSubheading}
             </span>
           </div>
 
-          <div className="grid divide-y divide-border border border-border bg-sidebar/70 shadow-[0_1px_2px_rgba(20,20,19,0.04)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <div className="grid divide-y divide-border border border-border bg-sidebar/70 shadow-[0_1px_2px_rgba(20,20,19,0.04)] lg:grid-cols-3 lg:divide-x rtl:lg:divide-x-reverse lg:divide-y-0">
             {additional.map((project) => {
               const Icon = ADDITIONAL_ICON_MAP[project.icon] ?? Brain;
               return (
@@ -99,7 +101,7 @@ export function ProjectsSection() {
 
       <ProjectCaseStudyModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={() => setSelectedProjectId(null)}
       />
     </section>
   );

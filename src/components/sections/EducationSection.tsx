@@ -1,13 +1,14 @@
 import { Award, BookOpenCheck, GraduationCap, Languages } from 'lucide-react';
-import profile from '../../data/profile.json';
+import { useLanguage } from '../../context/LanguageContext';
 import type { EducationItem, TrainingItem } from '../../types/portfolio';
 import { OrgLogo } from '../ui/OrgLogo';
 import { SectionHeader } from '../ui/SectionHeader';
 
-const educationList = profile.education as EducationItem[];
-const trainingList = profile.training as TrainingItem[];
-
 export function EducationSection() {
+  const { profile, ui } = useLanguage();
+  const educationList = profile.education as EducationItem[];
+  const trainingList = profile.training as TrainingItem[];
+
   return (
     <section
       id="education"
@@ -16,23 +17,26 @@ export function EducationSection() {
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="gsap-reveal">
           <SectionHeader
-            index="05 / 07"
-            eyebrow="Education &amp; Credentials"
-            title="Academic foundation &amp; research"
-            subtitle="Graduate Artificial Intelligence studies paired with an Industrial Engineering degree, knowledge distillation manuscript, and applied certifications."
+            index={ui.education.index}
+            eyebrow={ui.education.eyebrow}
+            title={ui.education.title}
+            subtitle={ui.education.subtitle}
           />
         </div>
 
         <div className="gsap-reveal grid border border-border bg-popover/50 shadow-[0_1px_2px_rgba(20,20,19,0.04)] lg:grid-cols-12">
-          <div className="border-b border-border p-6 sm:p-8 lg:col-span-6 lg:border-b-0 lg:border-r lg:p-10">
+          <div className="border-b border-border p-6 sm:p-8 lg:col-span-6 lg:border-b-0 lg:border-e lg:p-10">
             <div className="flex items-center gap-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              <h3>Degrees</h3>
+              <h3>{ui.education.degreesHeading}</h3>
             </div>
 
             <div className="mt-6 divide-y divide-border">
               {educationList.map((edu) => {
                 const isInProgress = edu.status === 'In Progress';
+                const statusLabel = isInProgress
+                  ? ui.education.inProgress
+                  : ui.education.completed;
                 return (
                   <article
                     key={edu.id}
@@ -55,7 +59,7 @@ export function EducationSection() {
                               : 'border border-emerald-700/40 bg-emerald-500/10 px-3 py-0.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:border-emerald-500/45 dark:text-emerald-300'
                           }
                         >
-                          {edu.status}
+                          {statusLabel}
                         </span>
                       </div>
                       <p className="mt-1.5 text-[15px] font-semibold text-foreground">
@@ -73,7 +77,7 @@ export function EducationSection() {
             <div className="mt-8 border-t border-border pt-6">
               <div className="flex items-center gap-2 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
                 <Languages className="h-4 w-4" aria-hidden="true" />
-                <span>Languages</span>
+                <span>{ui.education.languagesHeading}</span>
               </div>
               <dl className="mt-4 grid grid-cols-2 gap-4">
                 {profile.languages.map((lang) => (
@@ -94,7 +98,7 @@ export function EducationSection() {
             <div>
               <div className="flex items-center gap-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
                 <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
-                <h3>Research</h3>
+                <h3>{ui.education.researchHeading}</h3>
               </div>
 
               <div className="mt-5">
@@ -106,7 +110,10 @@ export function EducationSection() {
                     <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                       {paper.year} · {paper.status}
                     </p>
-                    <h4 className="mt-2 font-display text-lg font-bold leading-snug text-card-foreground sm:text-xl">
+                    <h4
+                      dir="ltr"
+                      className="mt-2 font-display text-lg font-bold leading-snug text-card-foreground rtl:text-end sm:text-xl"
+                    >
                       {paper.title}
                     </h4>
                     <p className="mt-2 text-sm font-medium text-foreground">{paper.details}</p>
@@ -119,7 +126,7 @@ export function EducationSection() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
                   <Award className="h-4 w-4" aria-hidden="true" />
-                  <h3>Selected Training &amp; Certifications</h3>
+                  <h3>{ui.education.trainingHeading}</h3>
                 </div>
                 <OrgLogo
                   src="/logos/coursera.png"

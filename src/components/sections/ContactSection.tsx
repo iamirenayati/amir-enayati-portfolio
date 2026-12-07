@@ -8,10 +8,11 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react';
-import profile from '../../data/profile.json';
+import { useLanguage } from '../../context/LanguageContext';
 import { SectionHeader } from '../ui/SectionHeader';
 
 export function ContactSection() {
+  const { profile, ui } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -30,10 +31,10 @@ export function ContactSection() {
         <div className="gsap-reveal grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionHeader
-              index="07 / 07"
-              eyebrow="Contact"
-              title="Ready to build practical AI systems"
-              subtitle="Open to Applied AI Engineer, AI-Native Product Builder, and Agentic Systems roles—remote or hybrid."
+              index={ui.contact.index}
+              eyebrow={ui.contact.eyebrow}
+              title={ui.contact.title}
+              subtitle={ui.contact.subtitle}
             />
 
             <div className="flex flex-wrap items-center gap-3">
@@ -41,8 +42,10 @@ export function ContactSection() {
                 href={`mailto:${profile.identity.contact.email}`}
                 className="inline-flex min-h-[46px] items-center gap-2.5 bg-card-foreground px-5 py-2.5 text-[15px] font-semibold text-background transition-opacity hover:opacity-90"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>{profile.identity.contact.email}</span>
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span dir="ltr" className="ltr-tech">
+                  {profile.identity.contact.email}
+                </span>
               </a>
 
               <button
@@ -53,12 +56,12 @@ export function ContactSection() {
                 {copied ? (
                   <>
                     <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                    <span>Copied</span>
+                    <span>{ui.contact.copied}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                    <span>Copy Email</span>
+                    <span>{ui.contact.copyEmail}</span>
                   </>
                 )}
               </button>
@@ -67,10 +70,10 @@ export function ContactSection() {
 
           <div className="lg:col-span-5">
             <div className="divide-y divide-border border border-input bg-popover shadow-[0_1px_2px_rgba(20,20,19,0.05)]">
-              <div className="flex items-center justify-between px-5 py-4">
+              <div className="flex items-center justify-between gap-3 px-5 py-4">
                 <span className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground">
-                  <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
-                  <span>Location</span>
+                  <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span>{ui.contact.locationLabel}</span>
                 </span>
                 <span className="font-mono-tech text-[13px] font-medium text-card-foreground">
                   {profile.identity.location}
@@ -84,10 +87,10 @@ export function ContactSection() {
                 className="flex min-h-[54px] items-center justify-between px-5 py-4 text-[15px] font-semibold text-card-foreground transition-colors hover:bg-sidebar hover:text-primary"
               >
                 <span className="flex items-center gap-2.5">
-                  <Github className="h-4 w-4 text-primary" aria-hidden="true" />
-                  <span>GitHub</span>
+                  <Github className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span>{ui.contact.githubLabel}</span>
                 </span>
-                <span className="font-mono-tech text-[13px] font-medium text-muted-foreground">
+                <span dir="ltr" className="ltr-tech text-[13px] font-medium text-muted-foreground">
                   @iamirenayati
                 </span>
               </a>
@@ -99,10 +102,10 @@ export function ContactSection() {
                 className="flex min-h-[54px] items-center justify-between px-5 py-4 text-[15px] font-semibold text-card-foreground transition-colors hover:bg-sidebar hover:text-primary"
               >
                 <span className="flex items-center gap-2.5">
-                  <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
-                  <span>LinkedIn</span>
+                  <Linkedin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span>{ui.contact.linkedinLabel}</span>
                 </span>
-                <span className="font-mono-tech text-[13px] font-medium text-muted-foreground">
+                <span dir="ltr" className="ltr-tech text-[13px] font-medium text-muted-foreground">
                   /in/amir-hossein-enayati
                 </span>
               </a>
@@ -113,11 +116,11 @@ export function ContactSection() {
                 className="flex min-h-[54px] items-center justify-between bg-primary px-5 py-4 text-[15px] font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 <span className="flex items-center gap-2.5">
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Download Resume PDF</span>
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{ui.contact.downloadResume}</span>
                 </span>
-                <span className="font-mono-tech text-[13px] uppercase tracking-wider">
-                  PDF
+                <span dir="ltr" className="ltr-tech text-[13px] uppercase tracking-wider">
+                  {ui.contact.pdfBadge}
                 </span>
               </a>
             </div>

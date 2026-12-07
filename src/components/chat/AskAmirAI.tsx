@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   AlertCircle,
   Bot,
@@ -8,7 +8,7 @@ import {
   Sparkles,
   User,
 } from 'lucide-react';
-import profile from '../../data/profile.json';
+import { useLanguage } from '../../context/LanguageContext';
 import { getFallbackAnswer } from '../../data/faqFallback';
 import type { ChatFallbackResponse, ChatMessage } from '../../types/portfolio';
 import { SectionHeader } from '../ui/SectionHeader';
@@ -180,16 +180,14 @@ function FormattedChatContent({ content }: { content: string }) {
   );
 }
 
-const INITIAL_ASSISTANT_MESSAGE: ChatMessage = {
-  id: 'welcome',
-  role: 'assistant',
-  content:
-    "Hi — I'm Ask Amir AI. Ask me in English or Persian (فارسی) about Amir Hossein Enayati's applied AI projects, RAG/MCP experience, engineering workflow, or role fit.",
-};
-
 export function AskAmirAI() {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    INITIAL_ASSISTANT_MESSAGE,
+  const { isFa, profile, ui } = useLanguage();
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [
+    {
+      id: 'welcome',
+      role: 'assistant',
+      content: ui.chat.welcomeMessage,
+    },
   ]);
   const [input, setInput] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
@@ -201,6 +199,15 @@ export function AskAmirAI() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 1 && prev[0]?.id === 'welcome') {
+        return [{ id: 'welcome', role: 'assistant', content: ui.chat.welcomeMessage }];
+      }
+      return prev;
+    });
+  }, [ui.chat.welcomeMessage]);
+
   const scrollToBottom = () => {
     const el = scrollContainerRef.current;
     if (el) {
@@ -211,7 +218,13 @@ export function AskAmirAI() {
   const resetChat = () => {
     abortRef.current?.abort();
     setIsStreaming(false);
-    setMessages([INITIAL_ASSISTANT_MESSAGE]);
+    setMessages([
+      {
+        id: 'welcome',
+        role: 'assistant',
+        content: ui.chat.welcomeMessage,
+      },
+    ]);
     setStatusNotice(null);
     setErrorBanner(null);
     setInput('');
@@ -310,9 +323,7 @@ export function AskAmirAI() {
                 : m
             )
           );
-          setStatusNotice(
-            'Answered using the verified profile FAQ fallback.'
-          );
+          setStatusNotice(ui.chat.fallbackEmptyNotice);
         }
         return;
       }
@@ -322,7 +333,7 @@ export function AskAmirAI() {
       };
 
       if (!response.ok && !data.reply) {
-        throw new Error(data.error || 'Unable to process your question.');
+        throw new Error(data.error || ui.chat.genericError);
       }
 
       const replyText = data.reply || getFallbackAnswer(clipped);
@@ -337,9 +348,7 @@ export function AskAmirAI() {
       if (data.error) {
         setErrorBanner(data.error);
       } else if (data.fallback) {
-        setStatusNotice(
-          'Live Groq stream is currently unavailable; answered from the grounded FAQ fallback.'
-        );
+        setStatusNotice(ui.chat.fallbackUnavailableNotice);
       }
     } catch (err) {
       if ((err as Error).name === 'AbortError') return;
@@ -351,9 +360,7 @@ export function AskAmirAI() {
             : m
         )
       );
-      setStatusNotice(
-        'Answered from the grounded profile FAQ fallback because the chat API was unreachable.'
-      );
+      setStatusNotice(ui.chat.fallbackUnreachableNotice);
     } finally {
       setIsStreaming(false);
       requestAnimationFrame(scrollToBottom);
@@ -383,15 +390,15 @@ export function AskAmirAI() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="gsap-reveal min-w-0 lg:col-span-4">
             <SectionHeader
-              index="06 / 07"
-              eyebrow="Interactive Career AI"
-              title="Ask Amir AI"
-              subtitle="Get to know Amir, his experience, and his projects."
+              index={ui.chat.index}
+              eyebrow={ui.chat.eyebrow}
+              title={ui.chat.title}
+              subtitle={ui.chat.subtitle}
             />
 
             <div className="border-t border-border pt-5">
               <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Suggested Questions
+                {ui.chat.suggestedHeading}
               </p>
               <div className="mt-3 flex flex-col gap-2">
                 {profile.suggestedQuestions.map((question) => (
@@ -400,14 +407,14 @@ export function AskAmirAI() {
                     type="button"
                     disabled={isStreaming}
                     onClick={() => void sendQuestion(question)}
-                    className="group flex min-h-[42px] items-center justify-between gap-3 border border-border bg-popover px-4 py-2.5 text-left text-sm font-medium text-card-foreground transition-colors hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="group flex min-h-[42px] items-center justify-between gap-3 border border-border bg-popover px-4 py-2.5 text-start text-sm font-medium text-card-foreground transition-colors hover:border-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <span>{question}</span>
                     <span
                       aria-hidden="true"
-                      className="font-mono-tech text-[11px] font-semibold text-muted-foreground transition-colors group-hover:text-primary"
+                      className="shrink-0 font-mono-tech text-[11px] font-semibold text-muted-foreground transition-colors group-hover:text-primary"
                     >
-                      ASK
+                      {ui.chat.askChip}
                     </span>
                   </button>
                 ))}
@@ -424,10 +431,10 @@ export function AskAmirAI() {
                   </span>
                   <div>
                     <p className="font-display text-[15px] font-bold text-card-foreground">
-                      Ask Amir AI
+                      {ui.chat.headerTitle}
                     </p>
                     <p className="font-mono-tech text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                      Grounded in verified resume · English &amp; فارسی
+                      {ui.chat.headerSubtitle}
                     </p>
                   </div>
                 </div>
@@ -438,14 +445,14 @@ export function AskAmirAI() {
                   className="inline-flex min-h-[36px] items-center gap-1.5 border border-input bg-popover px-3.5 py-1.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-card-foreground transition-colors hover:border-primary hover:text-primary"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Reset</span>
+                  <span>{ui.chat.reset}</span>
                 </button>
               </div>
 
               <div
                 ref={scrollContainerRef}
                 aria-live="polite"
-                aria-label="Conversation with Ask Amir AI"
+                aria-label={ui.chat.liveRegionAria}
                 className="h-[380px] space-y-4 overflow-y-auto px-5 py-6 sm:h-[430px] sm:px-6"
               >
                 {messages.map((message) => {
@@ -453,6 +460,7 @@ export function AskAmirAI() {
                   const isPersian = isPrimaryPersian(message.content);
                   const isWaitingFirstToken =
                     !isUser && isStreaming && !message.content;
+                  const useRtlBubble = isWaitingFirstToken ? isFa : isPersian;
 
                   return (
                     <div
@@ -468,10 +476,10 @@ export function AskAmirAI() {
                       ) : null}
 
                       <div
-                        dir={isPersian ? 'rtl' : 'ltr'}
-                        lang={isPersian ? 'fa' : 'en'}
+                        dir={useRtlBubble ? 'rtl' : 'ltr'}
+                        lang={useRtlBubble ? 'fa' : 'en'}
                         className={`min-w-0 max-w-full overflow-hidden px-4 py-3 text-[15px] leading-relaxed sm:max-w-[84%] ${
-                          isPersian ? 'font-persian text-right' : 'text-left'
+                          useRtlBubble ? 'font-persian text-right' : 'text-left'
                         } ${
                           isUser
                             ? 'bg-primary text-primary-foreground whitespace-pre-wrap'
@@ -481,7 +489,7 @@ export function AskAmirAI() {
                         {isWaitingFirstToken ? (
                           <span className="inline-flex items-center gap-2 text-muted-foreground">
                             <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
-                            <span>Thinking...</span>
+                            <span>{ui.chat.thinking}</span>
                           </span>
                         ) : isUser ? (
                           message.content
@@ -522,10 +530,10 @@ export function AskAmirAI() {
                   htmlFor={inputId}
                   className="block font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-card-foreground sm:text-[13px]"
                 >
-                  Ask a question (English or فارسی)
+                  {ui.chat.inputLabel}
                 </label>
                 <p id={hintId} className="mt-1 mb-3 text-[13px] text-muted-foreground">
-                  Press Enter to send, Shift+Enter for newline. Grounded strictly in Amir&apos;s verified resume.
+                  {ui.chat.inputHint}
                 </p>
 
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -537,14 +545,14 @@ export function AskAmirAI() {
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
                     aria-describedby={hintId}
-                    dir={isPrimaryPersian(input) ? 'rtl' : 'ltr'}
-                    placeholder="e.g. How does Amir use RAG and MCP? / درباره پروژه‌های امیر بپرسید..."
+                    dir={input.trim() ? (isPrimaryPersian(input) ? 'rtl' : 'ltr') : isFa ? 'rtl' : 'ltr'}
+                    placeholder={ui.chat.inputPlaceholder}
                     className="w-full resize-none border border-input bg-popover px-3.5 py-2.5 text-[15px] text-card-foreground placeholder:text-muted-foreground focus:border-primary"
                   />
 
                   <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
                     <span className="font-mono-tech text-xs font-medium text-muted-foreground">
-                      {remaining} left
+                      <span dir="ltr" className="ltr-tech">{remaining}</span> {ui.chat.charsLeft}
                     </span>
                     <button
                       type="submit"
@@ -554,12 +562,12 @@ export function AskAmirAI() {
                       {isStreaming ? (
                         <>
                           <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                          <span>Sending</span>
+                          <span>{ui.chat.sending}</span>
                         </>
                       ) : (
                         <>
-                          <span>Send</span>
-                          <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{ui.chat.send}</span>
+                          <Send className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
                         </>
                       )}
                     </button>

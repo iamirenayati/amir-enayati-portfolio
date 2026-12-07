@@ -1,9 +1,7 @@
-import profile from '../../data/profile.json';
+import { useLanguage } from '../../context/LanguageContext';
 import type { ExperienceItem } from '../../types/portfolio';
 import { OrgLogo } from '../ui/OrgLogo';
 import { SectionHeader } from '../ui/SectionHeader';
-
-const experienceList = profile.experience as ExperienceItem[];
 
 function LedgerGroup({
   heading,
@@ -70,6 +68,8 @@ function LedgerGroup({
 }
 
 export function ExperienceSection() {
+  const { profile, ui } = useLanguage();
+  const experienceList = profile.experience as ExperienceItem[];
   const professional = experienceList.filter((e) => e.group === 'professional');
   const earlier = experienceList.filter((e) => e.group === 'earlier');
 
@@ -83,18 +83,18 @@ export function ExperienceSection() {
           <div className="gsap-reveal lg:col-span-4">
             <div className="lg:sticky lg:top-24">
               <SectionHeader
-                index="04 / 07"
-                eyebrow="Experience Ledger"
-                title="Automation, operations &amp; applied AI"
-                subtitle="Chronological track record across Pardis Technology Park, NetBina, Miare, and Iran University of Science &amp; Technology."
+                index={ui.experience.index}
+                eyebrow={ui.experience.eyebrow}
+                title={ui.experience.title}
+                subtitle={ui.experience.subtitle}
               />
             </div>
           </div>
 
           <div className="space-y-14 lg:col-span-8">
-            <LedgerGroup heading="Professional Experience" items={professional} />
+            <LedgerGroup heading={ui.experience.professionalHeading} items={professional} />
             <LedgerGroup
-              heading="Earlier Experience · Iran University of Science &amp; Technology"
+              heading={ui.experience.earlierHeading}
               items={earlier}
             />
           </div>

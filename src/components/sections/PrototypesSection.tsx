@@ -1,11 +1,7 @@
 import { BookOpen, Building2, FlaskConical, HeartPulse } from 'lucide-react';
-import profile from '../../data/profile.json';
+import { useLanguage } from '../../context/LanguageContext';
 import type { ProjectIconKey, ProjectItem } from '../../types/portfolio';
 import { SectionHeader } from '../ui/SectionHeader';
-
-const prototypes = (profile.projects as ProjectItem[]).filter(
-  (p) => p.category === 'prototype'
-);
 
 const PROTOTYPE_ICONS: Partial<Record<ProjectIconKey, typeof Building2>> = {
   building: Building2,
@@ -14,6 +10,11 @@ const PROTOTYPE_ICONS: Partial<Record<ProjectIconKey, typeof Building2>> = {
 };
 
 export function PrototypesSection() {
+  const { profile, ui } = useLanguage();
+  const prototypes = (profile.projects as ProjectItem[]).filter(
+    (p) => p.category === 'prototype'
+  );
+
   return (
     <section
       id="prototypes"
@@ -22,19 +23,19 @@ export function PrototypesSection() {
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="gsap-reveal flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <SectionHeader
-            index="03 / 07"
-            eyebrow="Business Prototypes"
-            title="Pre-launch product concepts"
-            subtitle="Early-stage commercial builds in exploration—documented transparently without fabricated screenshots or live launch claims."
+            index={ui.prototypes.index}
+            eyebrow={ui.prototypes.eyebrow}
+            title={ui.prototypes.title}
+            subtitle={ui.prototypes.subtitle}
           />
 
           <div className="mb-12 inline-flex w-fit items-center gap-2 border border-primary/60 bg-primary/10 px-4 py-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-primary lg:mb-14">
-            <FlaskConical className="h-4 w-4" aria-hidden="true" />
-            <span>Pre-launch · Not yet launched</span>
+            <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{ui.prototypes.pill}</span>
           </div>
         </div>
 
-        <div className="gsap-reveal grid divide-y divide-border border border-border bg-sidebar/60 shadow-[0_1px_2px_rgba(20,20,19,0.04)] md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="gsap-reveal grid divide-y divide-border border border-border bg-sidebar/60 shadow-[0_1px_2px_rgba(20,20,19,0.04)] md:grid-cols-3 md:divide-x rtl:md:divide-x-reverse md:divide-y-0">
           {prototypes.map((project, idx) => {
             const Icon = PROTOTYPE_ICONS[project.icon] ?? Building2;
             return (
@@ -44,7 +45,7 @@ export function PrototypesSection() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-[13px] font-semibold text-muted-foreground">
+                    <span dir="ltr" className="ltr-tech text-[13px] font-semibold text-muted-foreground">
                       0{idx + 1}
                     </span>
                     <Icon className="h-5 w-5 text-primary" aria-hidden="true" />

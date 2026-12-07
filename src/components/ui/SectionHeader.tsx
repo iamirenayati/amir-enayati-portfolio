@@ -14,7 +14,9 @@ export function SectionHeader({
   return (
     <div className="mb-12 lg:mb-14">
       <div className="flex items-center gap-3 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.16em]">
-        <span className="text-primary">{index}</span>
+        <span dir="ltr" className="ltr-tech text-primary">
+          {index}
+        </span>
         <span className="h-px w-6 bg-input" aria-hidden="true" />
         <span className="text-foreground">{eyebrow}</span>
       </div>

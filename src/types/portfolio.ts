@@ -1,3 +1,5 @@
+export type Locale = 'en' | 'fa';
+
 export type ProjectCategory = 'featured' | 'additional' | 'prototype';
 
 export type ProjectIconKey =

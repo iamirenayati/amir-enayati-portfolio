@@ -1,16 +1,18 @@
-import profile from '../../data/profile.json';
+import { useLanguage } from '../../context/LanguageContext';
 import { SectionHeader } from '../ui/SectionHeader';
 
 export function AboutSection() {
+  const { isFa, profile, ui } = useLanguage();
+
   return (
     <section id="about" className="border-b border-border py-20 lg:py-28">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="gsap-reveal lg:col-span-4">
             <SectionHeader
-              index="01 / 07"
-              eyebrow="Profile &amp; Stack"
-              title="Turning ambiguous workflows into working AI tools"
+              index={ui.about.index}
+              eyebrow={ui.about.eyebrow}
+              title={ui.about.title}
             />
           </div>
 
@@ -25,11 +27,14 @@ export function AboutSection() {
                 <div
                   key={focus}
                   className={`p-5 ${
-                    idx < 2 ? 'sm:border-r sm:border-border' : ''
+                    idx < 2 ? 'sm:border-e sm:border-border' : ''
                   } ${idx > 0 ? 'border-t border-border sm:border-t-0' : ''}`}
                 >
                   <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                    Focus 0{idx + 1}
+                    {ui.about.focusPrefix}{' '}
+                    <span dir="ltr" className="ltr-tech">
+                      0{idx + 1}
+                    </span>
                   </p>
                   <p className="mt-2 text-base font-semibold text-card-foreground">
                     {focus}
@@ -49,7 +54,9 @@ export function AboutSection() {
                     {category.items.map((skill) => (
                       <li
                         key={skill}
-                        className="text-[15px] font-medium text-foreground"
+                        className={`text-[15px] font-medium text-foreground ${
+                          isFa ? 'rtl:text-start' : ''
+                        }`}
                       >
                         {skill}
                       </li>

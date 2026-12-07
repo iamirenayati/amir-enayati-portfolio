@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Download, Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
-import profile from '../../data/profile.json';
-
-const NAV_LINKS = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Education', href: '#education' },
-  { label: 'Ask AI', href: '#ask-ai' },
-];
+import { Download, Globe, Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export function Navbar() {
+  const { isFa, toggleLocale, profile, ui } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+
+  const navLinks = [
+    { label: ui.nav.projects, href: '#projects' },
+    { label: ui.nav.experience, href: '#experience' },
+    { label: ui.nav.education, href: '#education' },
+    { label: ui.nav.askAi, href: '#ask-ai' },
+  ];
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains('dark'));
@@ -41,42 +42,59 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/88 backdrop-blur-md">
       <a href="#main-content" className="skip-link">
-        Skip to main content
+        {ui.nav.skipLink}
       </a>
 
-      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-2 px-4 sm:px-8 lg:px-12">
         <a
           href="#home"
-          className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-card-foreground"
+          className="group flex shrink-0 items-center gap-3 text-sm font-semibold tracking-tight text-card-foreground"
         >
-          <span className="flex h-8 w-8 items-center justify-center border border-input bg-popover font-mono-tech text-xs font-semibold tracking-wider text-card-foreground transition-colors group-hover:border-primary">
+          <span
+            dir="ltr"
+            className="flex h-8 w-8 shrink-0 items-center justify-center border border-input bg-popover font-mono-tech text-xs font-semibold tracking-wider text-card-foreground transition-colors group-hover:border-primary"
+          >
             A<span className="text-primary">E</span>
           </span>
           <span className="hidden font-display text-[15px] font-bold tracking-tight sm:inline">
-            Amir Hossein <span className="text-primary">Enayati</span>
+            {profile.identity.firstName}{' '}
+            <span className="text-primary">{profile.identity.lastName}</span>
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
-          {NAV_LINKS.map((item) => (
+        <nav aria-label={ui.nav.primaryAria} className="hidden items-center gap-2 md:flex">
+          {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
               className="inline-flex items-center gap-1.5 px-3 py-2 font-mono-tech text-[13px] font-medium uppercase tracking-[0.12em] text-foreground transition-colors hover:text-primary"
             >
               {item.href === '#ask-ai' ? (
-                <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
               ) : null}
               <span>{item.label}</span>
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={toggleLocale}
+            aria-label={ui.nav.toggleLangAria}
+            title={ui.nav.toggleLangAria}
+            className="inline-flex min-h-[38px] items-center gap-1.5 border border-input bg-popover px-2.5 text-[13px] font-semibold text-card-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            <Globe className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span className={isFa ? 'font-mono-tech text-xs tracking-wider' : 'font-persian leading-none'}>
+              {ui.nav.toggleLangLabel}
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={isDark ? ui.nav.switchToLight : ui.nav.switchToDark}
             className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-input bg-popover text-card-foreground transition-colors hover:border-primary hover:text-primary"
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -85,16 +103,17 @@ export function Navbar() {
           <a
             href={profile.identity.resumeUrl}
             download={profile.identity.resumeFileName}
-            className="inline-flex min-h-[38px] items-center gap-2 bg-primary px-4 py-1.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.1em] text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[38px] items-center gap-1.5 bg-primary px-3 py-1.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.1em] text-primary-foreground transition-opacity hover:opacity-90 sm:gap-2 sm:px-4"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Download CV</span>
+            <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">{ui.nav.downloadCv}</span>
+            <span className="sm:hidden">{ui.nav.downloadCvShort}</span>
           </a>
 
           <button
             type="button"
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center border border-input bg-popover text-card-foreground transition-colors hover:border-primary md:hidden"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center border border-input bg-popover text-card-foreground transition-colors hover:border-primary md:hidden"
+            aria-label={mobileOpen ? ui.nav.closeMenu : ui.nav.openMenu}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -107,11 +126,11 @@ export function Navbar() {
       {mobileOpen ? (
         <nav
           id="mobile-navigation"
-          aria-label="Mobile"
+          aria-label={ui.nav.mobileAria}
           className="border-t border-border bg-background px-5 py-3 md:hidden"
         >
           <ul className="flex flex-col divide-y divide-border">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}

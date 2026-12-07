@@ -6,6 +6,7 @@ import {
   Headset,
   Mic,
 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import type { ProjectIconKey, ProjectItem } from '../../types/portfolio';
 import { ArchitectureSchematic } from './ArchitectureSchematic';
 
@@ -28,6 +29,7 @@ export function ProjectShowcase({
   reverse = false,
   onInspect,
 }: ProjectShowcaseProps) {
+  const { ui } = useLanguage();
   const Icon = FEATURED_ICON_MAP[project.icon] ?? FileCode2;
   const firstScreenshot = project.media?.screenshots?.[0];
 
@@ -82,8 +84,8 @@ export function ProjectShowcase({
               onClick={() => onInspect(project)}
               className="inline-flex min-h-[44px] items-center gap-2 border border-input bg-popover px-4.5 py-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-card-foreground shadow-[0_1px_2px_rgba(20,20,19,0.05)] transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground sm:text-[13px]"
             >
-              <span>Inspect Case Study</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{ui.projects.inspectCaseStudy}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
             </button>
 
             {project.links?.githubUrl ? (
@@ -94,7 +96,7 @@ export function ProjectShowcase({
                 className="inline-flex min-h-[40px] items-center gap-1.5 font-mono-tech text-xs text-foreground transition-colors hover:text-primary"
               >
                 <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Repository</span>
+                <span>{ui.projects.repository}</span>
               </a>
             ) : null}
 
@@ -105,8 +107,8 @@ export function ProjectShowcase({
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[40px] items-center gap-1 font-mono-tech text-xs text-primary transition-opacity hover:opacity-80"
               >
-                <span>Live Demo</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{ui.projects.liveDemo}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
               </a>
             ) : null}
           </div>

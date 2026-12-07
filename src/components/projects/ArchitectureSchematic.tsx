@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/LanguageContext';
 import type { ArchitectureDiagramType } from '../../types/portfolio';
 
 interface ArchitectureSchematicProps {
@@ -13,6 +14,8 @@ export function ArchitectureSchematic({
   type,
   title,
 }: ArchitectureSchematicProps) {
+  const { ui } = useLanguage();
+
   return (
     <figure className="relative overflow-hidden border border-input bg-sidebar p-5 shadow-[0_1px_2px_rgba(20,20,19,0.06)] sm:p-6">
       <span aria-hidden="true" className="pointer-events-none absolute left-2.5 top-2.5 h-2.5 w-2.5 border-l-2 border-t-2 border-card-foreground/45" />
@@ -21,9 +24,13 @@ export function ArchitectureSchematic({
       <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b-2 border-r-2 border-card-foreground/45" />
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3 font-mono-tech text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-        <span>System Architecture · {title}</span>
-        <span className="font-semibold text-primary">Prototype Schematic</span>
+        <span>
+          {ui.schematic.headerPrefix} · <span dir="ltr">{title}</span>
+        </span>
+        <span className="font-semibold text-primary">{ui.schematic.badge}</span>
       </div>
+
+      <div dir="ltr">
 
       {type === 'omnichannel' ? (
         <svg
@@ -185,6 +192,7 @@ export function ArchitectureSchematic({
           </text>
         </svg>
       ) : null}
+      </div>
     </figure>
   );
 }
