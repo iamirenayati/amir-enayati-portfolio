@@ -57,6 +57,8 @@
       "location": "Pardis Technology Park",
       "period": "May 2026 - Present",
       "group": "professional",
+      "logoUrl": "/logos/pardis.png",
+      "logoAlt": "Pardis Technology Park logo",
       "highlights": [
         "Prototype AI-powered tools with local models, agent workflows and API integrations.",
         "Research and adapt open-source AI frameworks using AI-assisted software development."
@@ -69,6 +71,8 @@
       "location": "Tehran",
       "period": "Oct 2025 - Apr 2026",
       "group": "professional",
+      "logoUrl": "/logos/netbina.png",
+      "logoAlt": "NetBina logo",
       "highlights": [
         "Developed workflow automations and explored LLM integrations using Python, APIs, MCP and n8n.",
         "Worked on document routing and email triage to streamline business workflows."
@@ -81,6 +85,8 @@
       "location": "Sharif Innovation Station",
       "period": "Nov 2024 - Sep 2025",
       "group": "professional",
+      "logoUrl": "/logos/miare.png",
+      "logoAlt": "Miare logo",
       "highlights": [
         "Analyzed fleet performance using SQL and Apache Superset dashboards.",
         "Applied Python clustering techniques to fleet allocation and automated recurring reporting and alerts."
@@ -93,6 +99,8 @@
       "location": "Tehran",
       "period": "Feb - May 2023",
       "group": "earlier",
+      "logoUrl": "/logos/iust.png",
+      "logoAlt": "Iran University of Science & Technology logo",
       "highlights": [
         "Analyzed research datasets with Python and statistical methods; explored LLM-assisted reporting."
       ]
@@ -104,6 +112,8 @@
       "location": "Tehran",
       "period": "Sep 2022 - Jan 2023",
       "group": "earlier",
+      "logoUrl": "/logos/iust.png",
+      "logoAlt": "Iran University of Science & Technology logo",
       "highlights": [
         "Mentored 100+ students in Python and algorithm design; led review sessions and graded assignments."
       ]
@@ -115,6 +125,8 @@
       "location": "Tehran",
       "period": "Summer 2022",
       "group": "earlier",
+      "logoUrl": "/logos/iust.png",
+      "logoAlt": "Iran University of Science & Technology logo",
       "highlights": [
         "Developed PyTorch segmentation models for medical imaging research."
       ]
@@ -269,14 +281,18 @@
       "degree": "M.Sc. Artificial Intelligence",
       "institution": "Shahid Beheshti University",
       "period": "2025 - Present",
-      "status": "In Progress"
+      "status": "In Progress",
+      "logoUrl": "/logos/sbu.png",
+      "logoAlt": "Shahid Beheshti University logo"
     },
     {
       "id": "bsc-ie",
       "degree": "B.Sc. Industrial Engineering",
       "institution": "Iran University of Science & Technology",
       "period": "2020 - 2025",
-      "status": "Completed"
+      "status": "Completed",
+      "logoUrl": "/logos/iust.png",
+      "logoAlt": "Iran University of Science & Technology logo"
     }
   ],
   "research": [
@@ -292,17 +308,23 @@
     {
       "id": "vanderbilt-ai-agents",
       "title": "AI Agent Developer Specialization",
-      "provider": "Vanderbilt University / Coursera"
+      "provider": "Vanderbilt University / Coursera",
+      "logoUrl": "/logos/coursera.png",
+      "logoAlt": "Coursera logo"
     },
     {
       "id": "ibm-data-science",
       "title": "IBM Data Science Professional Certificate",
-      "provider": "IBM / Coursera"
+      "provider": "IBM / Coursera",
+      "logoUrl": "/logos/coursera.png",
+      "logoAlt": "Coursera logo"
     },
     {
       "id": "deeplearning-ml",
       "title": "Machine Learning Specialization",
-      "provider": "DeepLearning.AI / Coursera"
+      "provider": "DeepLearning.AI / Coursera",
+      "logoUrl": "/logos/coursera.png",
+      "logoAlt": "Coursera logo"
     }
   ],
   "languages": [

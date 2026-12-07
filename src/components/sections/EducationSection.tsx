@@ -1,6 +1,11 @@
 import { Award, BookOpenCheck, GraduationCap, Languages } from 'lucide-react';
 import profile from '../../data/profile.json';
+import type { EducationItem, TrainingItem } from '../../types/portfolio';
+import { OrgLogo } from '../ui/OrgLogo';
 import { SectionHeader } from '../ui/SectionHeader';
+
+const educationList = profile.education as EducationItem[];
+const trainingList = profile.training as TrainingItem[];
 
 export function EducationSection() {
   return (
@@ -26,30 +31,40 @@ export function EducationSection() {
             </div>
 
             <div className="mt-6 divide-y divide-border">
-              {profile.education.map((edu) => {
+              {educationList.map((edu) => {
                 const isInProgress = edu.status === 'In Progress';
                 return (
-                  <article key={edu.id} className="py-5 first:pt-0 last:pb-0">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="font-display text-xl font-bold text-card-foreground sm:text-[1.35rem]">
-                        {edu.degree}
-                      </h4>
-                      <span
-                        className={
-                          isInProgress
-                            ? 'border border-primary/60 bg-primary/10 px-3 py-0.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-primary'
-                            : 'border border-emerald-700/40 bg-emerald-500/10 px-3 py-0.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:border-emerald-500/45 dark:text-emerald-300'
-                        }
-                      >
-                        {edu.status}
-                      </span>
+                  <article
+                    key={edu.id}
+                    className="flex items-start gap-4 py-5 first:pt-0 last:pb-0"
+                  >
+                    <OrgLogo
+                      src={edu.logoUrl}
+                      alt={edu.logoAlt ?? `${edu.institution} logo`}
+                      size="md"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="font-display text-xl font-bold text-card-foreground sm:text-[1.35rem]">
+                          {edu.degree}
+                        </h4>
+                        <span
+                          className={
+                            isInProgress
+                              ? 'border border-primary/60 bg-primary/10 px-3 py-0.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-primary'
+                              : 'border border-emerald-700/40 bg-emerald-500/10 px-3 py-0.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:border-emerald-500/45 dark:text-emerald-300'
+                          }
+                        >
+                          {edu.status}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-[15px] font-semibold text-foreground">
+                        {edu.institution}
+                      </p>
+                      <p className="mt-1 font-mono-tech text-[13px] font-medium text-muted-foreground">
+                        {edu.period}
+                      </p>
                     </div>
-                    <p className="mt-1.5 text-[15px] font-semibold text-foreground">
-                      {edu.institution}
-                    </p>
-                    <p className="mt-1 font-mono-tech text-[13px] font-medium text-muted-foreground">
-                      {edu.period}
-                    </p>
                   </article>
                 );
               })}
@@ -101,13 +116,20 @@ export function EducationSection() {
             </div>
 
             <div className="mt-8 border-t border-border pt-6">
-              <div className="flex items-center gap-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
-                <Award className="h-4 w-4" aria-hidden="true" />
-                <h3>Selected Training &amp; Certifications</h3>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 font-mono-tech text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">
+                  <Award className="h-4 w-4" aria-hidden="true" />
+                  <h3>Selected Training &amp; Certifications</h3>
+                </div>
+                <OrgLogo
+                  src="/logos/coursera.png"
+                  alt="Coursera logo"
+                  size="sm"
+                />
               </div>
 
               <ul className="mt-4 divide-y divide-border">
-                {profile.training.map((item) => (
+                {trainingList.map((item) => (
                   <li key={item.id} className="py-3.5 first:pt-0 last:pb-0">
                     <p className="text-[15px] font-semibold text-card-foreground">
                       {item.title}

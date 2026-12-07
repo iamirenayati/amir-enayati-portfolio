@@ -65,6 +65,8 @@ export interface ExperienceItem {
   location: string;
   period: string;
   group: 'professional' | 'earlier';
+  logoUrl?: string;
+  logoAlt?: string;
   highlights: string[];
 }
 
@@ -74,6 +76,8 @@ export interface EducationItem {
   institution: string;
   period: string;
   status: 'In Progress' | 'Completed';
+  logoUrl?: string;
+  logoAlt?: string;
 }
 
 export interface ResearchItem {
@@ -88,6 +92,8 @@ export interface TrainingItem {
   id: string;
   title: string;
   provider: string;
+  logoUrl?: string;
+  logoAlt?: string;
 }
 
 export interface SkillCategory {
